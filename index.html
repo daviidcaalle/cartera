@@ -293,11 +293,12 @@ const SEED={
   v:1,
   assets:{},ops:[],prices:{EURUSD:1.07},ptime:new Date().toISOString(),plan:[],
   hist:[],
-  rules:{tp:{NFLX:30,NVDA:70},review:-20,maxW:{NVDA:60},fx:5,soon:7},
+  rules:{tp:{NFLX:30,NVDA:70},review:-20,maxW:{},groups:[{n:'Nvidia + TSMC (apuesta IA)',a:['NVDA','TSM'],max:60}],fx:5,soon:7},
   events:[
     {id:'e1',date:'2027-01-21',txt:'Resultados de Netflix',d:'Vende si la previsión de margen baja claramente del 32 %, si las horas de visionado caen dos trimestres seguidos o si recorta otra vez la previsión de publicidad. Si no, 2º tramo.'},
     {id:'e2',date:'2027-01-27',txt:'Reunión de la Fed',d:'Después, 2º tramo del fondo.'},
-    {id:'e3',date:'2027-01-31',txt:'Vence la tregua arancelaria EE. UU.–China (enero)',d:'Puede mover mucho a Nvidia. Repasa la historia, no el precio.'}
+    {id:'e3',date:'2027-01-31',txt:'Vence la tregua arancelaria EE. UU.–China (enero)',d:'Puede mover mucho a Nvidia. Repasa la historia, no el precio.'},
+    {id:'e4',date:'2027-01-14',txt:'Resultados de TSMC del 4T (fecha estimada)',d:'Mira la previsión de ventas de IA para 2027 y el margen bruto antes del primer tramo.'}
   ]
 };
 const clone=o=>JSON.parse(JSON.stringify(o));
@@ -320,6 +321,9 @@ function fix(o){
   /* la primera versión daba el fondo por comprado: pasa a tramo pendiente */
   const i=o.ops.findIndex(x=>x.id==='o3'&&x.a==='IWDW'&&x.qty===80.19&&x.px===11.847);
   if(i>=0){o.ops.splice(i,1);if(SEED.plan[0]&&!o.plan.some(p=>p.id==='p0'))o.plan.unshift(clone(SEED.plan[0]));if(o.hist.length<=1)o.hist=[{t:SEED.ptime,v:value(o),c:invested(o)}]}
+  
+  if(!o.events.some(e=>e.id==='e4'))o.events.push(clone(SEED.events.find(e=>e.id==='e4')));
+  if(!o.rules.groups)o.rules.groups=[{n:'Nvidia + TSMC (apuesta IA)',a:['NVDA','TSM'],max:o.rules.maxW?.NVDA??60}];
   return o;
 }
 let server=false,pushT=0;
@@ -364,7 +368,7 @@ function renderPrices(){
   const items=[...Object.keys(S.assets).map(a=>({id:a,l:S.assets[a].name+' ('+(S.assets[a].cur==='USD'?'$':'€')+')'})),{id:'EURUSD',l:'Cambio EUR/USD'}];
   $('prices').innerHTML=items.map(i=>`<div><label for="px-${esc(i.id)}">${esc(i.l)}</label><input type="number" step="any" min="0" id="px-${esc(i.id)}" data-a="${esc(i.id)}" value="${esc(S.prices[i.id]??'')}"></div>`).join('');
 }
-const LOGO={NFLX:['#e50914','N'],NVDA:['#76b900','NV'],IWDW:['#2b4a8b','W']};
+const LOGO={NFLX:['#e50914','N'],NVDA:['#76b900','NV'],IWDW:['#2b4a8b','W'],TSM:['#3d4250','TS']};
 const logo=a=>{const L=LOGO[a];if(L)return L;let x=0;for(const c of a)x=(x*31+c.charCodeAt(0))%360;return[`hsl(${x} 45% 42%)`,a.slice(0,2)]};
 const pxf=(a,v)=>num(v,S.assets[a]?.cur==='EUR'?3:2)+(S.assets[a]?.cur==='USD'?' $':' €');
 function renderAll(){
@@ -408,6 +412,12 @@ function alerts(){
     else if(tp!=null&&g>=tp*.75)out.push({l:'info',tag:'Cerca',t:`${nm} sube un ${num(g,1)} %, cerca de la zona de beneficio (+${tp} %)`,d:`Faltaría llegar a unos ${num(avg*(1+tp/100),2)} ${A.cur==='USD'?'$':'€'}.`});
     if(A.cur!=='EUR'||a!=='IWDW'){if(g<=R.review)out.push({l:'bad',tag:'Revisar',t:`${nm} cae un ${num(-g,1)} % desde tu precio medio`,d:'El plan dice no vender por el precio si la historia sigue intacta. Repasa si ha cambiado algo en el negocio antes de decidir.'})}
   }
+  for(const G of (R.groups||[])){
+    let v=0,pg=0;G.a.forEach(a=>{const p=P[a];if(p&&p.qty>0)v+=p.qty*S.prices[a]/fxOf(S,a)});
+    S.plan.forEach(p=>{if(!p.done&&G.a.includes(p.a))pg+=p.eur});
+    if(!tot||!v)continue;const w=v/tot*100;
+    if(w>G.max){const wp=(v+pg)/(tot+pend)*100;out.push({l:'bad',tag:'Peso',t:`${G.n}: ${num(w,0)} % de tu cartera (máximo ${G.max} %)`,d:pend?`Contando los tramos previstos bajaría a un ${num(wp,0)} %. ${wp>G.max?'Aun así seguiría alto: las próximas aportaciones, al fondo.':'Las próximas aportaciones, al fondo.'}`:'Las próximas aportaciones deberían ir al fondo.'})}
+  }
   for(const a in (R.maxW||{})){
     const p=P[a];if(!p||!(p.qty>0)||!tot)continue;
     const v=p.qty*S.prices[a]/fxOf(S,a),w=v/tot*100,max=R.maxW[a],nm=S.assets[a].name.split(' ')[0];
@@ -428,7 +438,7 @@ function renderAlerts(){
   $('al-title').textContent='Qué hacer';
   $('alerts').innerHTML=a.map(x=>`<div class="al ${x.l}"><i></i><b>${esc(x.t)}</b><p>${esc(x.d)}</p></div>`).join('')||'<div class="ok">Nada que hacer: todo va según el plan.</div>';
 }
-const RULES=[['r-tp-NFLX','Toma de beneficio Netflix (+%)',r=>r.tp.NFLX,(r,v)=>r.tp.NFLX=v],['r-tp-NVDA','Toma de beneficio Nvidia (+%)',r=>r.tp.NVDA,(r,v)=>r.tp.NVDA=v],['r-rev','Revisar la historia si cae (%)',r=>r.review,(r,v)=>r.review=v],['r-w-NVDA','Peso máximo de Nvidia (%)',r=>r.maxW.NVDA,(r,v)=>r.maxW.NVDA=v],['r-fx','Aviso si el euro se mueve (%)',r=>r.fx,(r,v)=>r.fx=v],['r-soon','Avisar de tramos y fechas con (días)',r=>r.soon,(r,v)=>r.soon=v]];
+const RULES=[['r-tp-NFLX','Toma de beneficio Netflix (+%)',r=>r.tp.NFLX,(r,v)=>r.tp.NFLX=v],['r-tp-NVDA','Toma de beneficio Nvidia (+%)',r=>r.tp.NVDA,(r,v)=>r.tp.NVDA=v],['r-rev','Revisar la historia si cae (%)',r=>r.review,(r,v)=>r.review=v],['r-w-ia','Peso máximo de Nvidia + TSMC (%)',r=>r.groups?.[0]?.max,(r,v)=>{if(r.groups?.[0])r.groups[0].max=v}],['r-fx','Aviso si el euro se mueve (%)',r=>r.fx,(r,v)=>r.fx=v],['r-soon','Avisar de tramos y fechas con (días)',r=>r.soon,(r,v)=>r.soon=v]];
 function renderRules(){S.rules.tp||={};S.rules.maxW||={};$('rules').innerHTML=RULES.map(([id,l,g])=>`<div><label for="${id}">${esc(l)}</label><input type="number" step="any" id="${id}" value="${esc(g(S.rules)??'')}"></div>`).join('')}
 function renderOps(){
   $('f-a').innerHTML=Object.keys(S.assets).map(a=>`<option value="${esc(a)}">${esc(S.assets[a].name)}</option>`).join('');
