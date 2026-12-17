@@ -2,249 +2,278 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Simulador de mi cartera</title>
-<meta name="claude:search" content="Simulador personal de cartera de inversión con acciones y un fondo indexado. Muestra el valor total en euros, la ganancia o pérdida, el peso de cada posición y la evolución en un gráfico. Permite actualizar precios a mano o automáticamente, añadir compras y ventas y probar escenarios de subida o bajada. Parecido a un tracker de portfolio o hoja de seguimiento de inversiones.">
+<meta name="claude:search" content="Simulador personal de cartera de inversión con acciones y un fondo indexado, pensado como app de móvil. Muestra el valor total, lo que se gana o pierde hoy y desde la compra, cada posición con su precio, avisos de qué hacer según un plan y noticias. Las herramientas de detalle (precios a mano, escenarios, operaciones, copia de datos) quedan en desplegables. Parecido a un tracker de portfolio.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cartera">
-<meta name="theme-color" content="#b8f5d0">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#b8f5d0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0d0c" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="icono.png">
 <link rel="icon" href="icono.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0b0b);--ink:light-dark(#0b0b0b,#f4f4f4);--mute:light-dark(#5c5c5c,#a3a3a3);--line:light-dark(#e3e3e3,#2a2a2a);--mint:#b8f5d0;--mintink:light-dark(#0b0b0b,#b8f5d0);--field:light-dark(#b8f5d0,#0b0b0b);--fieldink:light-dark(#0b0b0b,#f4f4f4);--neg:light-dark(#b3261e,#ff8a80);--pos:light-dark(#0a6b3a,#b8f5d0);--card:light-dark(#f6f6f6,#151515)}
+:root{color-scheme:light dark;
+  --bg:light-dark(#f4f5f3,#0c0d0c);--card:light-dark(#ffffff,#171917);--ink:light-dark(#0b0b0b,#f2f3f1);--mute:light-dark(#6b6f6b,#9a9f9a);
+  --line:light-dark(#e6e8e5,#262926);--mint:#b8f5d0;--hero:light-dark(#b8f5d0,#141a16);--heroink:light-dark(#0b0b0b,#eafff2);--heroline:light-dark(#0b0b0b22,#b8f5d033);
+  --pos:light-dark(#0b7a45,#7ee6a8);--neg:light-dark(#c0362c,#ff8f85);--posbg:light-dark(#dcf7e7,#173322);--negbg:light-dark(#fde4e1,#3a1d1a);
+  --r:20px;--shadow:light-dark(0 1px 2px #0000000a,0 0 0 1px #ffffff08)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.big{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
-h1{font-size:clamp(20px,3vw,26px)}
-h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:6px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.num{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;margin:0;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:22px}
+button,input,select,textarea{font:inherit;font-size:16px;color:var(--ink)}
+a{color:inherit}
 .scroll{overflow-x:auto}
-header.hero{background:var(--field);color:var(--fieldink);border-bottom:1px solid var(--line)}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:28px;padding-block:28px 32px;align-items:stretch}
-.big{font-size:clamp(44px,8vw,84px);letter-spacing:-.02em;margin:14px 0 6px}
-.kpis{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px}
-.kpis b{font-family:"Space Grotesk";font-size:22px;display:block}
-.sub{color:inherit;opacity:.75;font-size:14px}
-.chartbox{background:var(--bg);color:var(--ink);border-radius:14px;padding:14px 14px 6px;display:flex;flex-direction:column;min-height:280px}
-.chartbox svg{width:100%;flex:1;min-height:230px;display:block}
-.chartbox .lg{display:flex;gap:16px;font-size:13px;color:var(--mute);flex-wrap:wrap}
-section{padding:34px 0;border-bottom:1px solid var(--line)}
-.lead{color:var(--mute);margin:0 0 18px;max-width:70ch}
-.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+
+/* barra superior */
+.top{position:sticky;top:0;z-index:4;background:var(--hero);color:var(--heroink);padding:calc(env(safe-area-inset-top) + 10px) 20px 10px}
+.top .in{max-width:1120px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.top h1{font-size:19px;flex:1}
+.top .when{font-size:13px;opacity:.7;text-align:end}
+.icon{width:44px;height:44px;border-radius:50%;border:0;background:var(--heroline);color:var(--heroink);display:grid;place-items:center;cursor:pointer;flex:none}
+.icon svg{width:20px;height:20px}
+.icon.spin svg{animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* cabecera con el valor */
+.hero{background:var(--hero);color:var(--heroink);padding:6px 20px 26px}
+.hero .in{max-width:1120px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:end}
+.lbl{font-size:13px;opacity:.7}
+.total{font-size:clamp(46px,11vw,76px);letter-spacing:-.035em;margin:2px 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:baseline;gap:6px;padding:6px 12px;border-radius:99px;background:var(--heroline);font-size:14px;font-weight:600}
+.chip small{font-weight:500;opacity:.75;font-size:12px}
+.chip.pos{color:var(--pos)}.chip.neg{color:var(--neg)}
+:root[data-theme=light] .hero .chip.pos{color:#0b5a33}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]) .hero .chip.pos{color:#0b5a33}}
+.inv{margin-top:12px;font-size:14px;opacity:.75}
+.chart{height:170px;position:relative}
+.chart svg{width:100%;height:100%;display:block}
+
+/* contenido */
+main{max-width:1120px;margin:0 auto;padding:18px 16px 40px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px;align-items:start}
+.col{display:grid;gap:18px}
+.card{background:var(--card);border-radius:var(--r);padding:18px;box-shadow:var(--shadow)}
+.card>header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.card>header span{font-size:13px;color:var(--mute)}
+
+/* posiciones */
+.pos-list{display:grid}
+.ps{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.ps:first-child{border-top:0;padding-top:2px}
+.logo{grid-row:span 2;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-family:"Space Grotesk";font-weight:700;font-size:15px;color:#fff}
+.ps .n{font-weight:600;font-size:16px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ps .d{font-size:13px;color:var(--mute);line-height:1.3}
+.ps .v{text-align:end;font-family:"Space Grotesk";font-weight:600;font-size:17px;white-space:nowrap}
+.ps .g{text-align:end;font-size:13px;font-weight:600;white-space:nowrap}
+.ps .px{grid-column:2/4;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px;color:var(--mute);margin-top:4px}
+.ps .px b{color:var(--ink);font-weight:600}
+.bar{flex:1;max-width:120px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ink);border-radius:3px}
+.ps.pend{opacity:.7}.ps.pend .logo{background:transparent!important;border:2px dashed var(--mute);color:var(--mute)}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+.tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600}
+.tag.pos{background:var(--posbg)}.tag.neg{background:var(--negbg)}
+
+/* qué hacer */
+.alerts{display:grid;gap:8px}
+.al{display:grid;grid-template-columns:10px minmax(0,1fr);gap:2px 12px;padding:12px 14px;border-radius:14px;background:var(--bg)}
+.al i{grid-row:span 2;width:10px;height:10px;border-radius:50%;margin-top:6px;background:var(--mute)}
+.al.bad i{background:var(--neg)}.al.good i{background:#2fbf71}.al.info i{background:var(--ink)}
+.al b{font-size:15px;line-height:1.35;font-weight:600}
+.al p{margin:0;font-size:14px;color:var(--mute);line-height:1.45}
+.ok{display:flex;gap:10px;align-items:center;color:var(--mute);font-size:15px}
+
+/* noticias */
+.news{display:grid;gap:10px}
+.nw{display:grid;gap:4px;padding:12px 0;border-top:1px solid var(--line)}
+.nw:first-child{border-top:0;padding-top:0}
+.nw .m{font-size:12px;color:var(--mute);font-weight:600}
+.nw b{font-size:15px;line-height:1.35}
+.nw p{margin:0;font-size:14px;color:var(--mute)}
+.nw .imp{color:var(--ink)}
+.nw.op{background:var(--mint);color:#0b0b0b;border:0;border-radius:14px;padding:12px 14px}
+.nw.op .m,.nw.op p{color:#0b0b0bb3}.nw.op .imp{color:#0b0b0b}
+.nw a{font-size:13px;font-weight:600}
+
+/* más */
+.more{grid-column:1/-1}
+.more>h2{margin:10px 4px 10px}
+.acc{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);margin-bottom:10px}
+.acc>summary{list-style:none;cursor:pointer;min-height:56px;padding:14px 18px;display:flex;align-items:center;gap:12px;font-weight:600}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary span{font-weight:400;color:var(--mute);font-size:14px;margin-inline-start:auto;text-align:end}
+.acc>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);margin:-4px 4px 0 6px;transition:transform .2s;flex:none}
+.acc[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.acc .body{padding:0 18px 18px}
+.lead{color:var(--mute);margin:0 0 14px;font-size:15px;max-width:68ch}
 label{font-size:13px;color:var(--mute);display:block;margin-bottom:4px}
-input,select,button,textarea{font:inherit;font-size:16px;color:var(--ink)}
-input,select,textarea{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 textarea{min-height:110px;font-family:ui-monospace,monospace;font-size:13px}
-input:focus-visible,select:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--mintink);outline-offset:2px}
-button{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer;font-weight:600}
-button.ghost{background:transparent;color:var(--ink)}
-button.mini{min-height:36px;padding:4px 10px;font-size:14px}
+:focus-visible{outline:3px solid #2fbf71;outline-offset:2px}
+.btn{min-height:46px;padding:10px 18px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);cursor:pointer;font-weight:600}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.mini{min-height:38px;padding:6px 12px;font-size:14px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
 .status{font-size:14px;color:var(--mute)}
-.pc{background:var(--card);border-radius:12px;padding:12px}
-.pc .t{font-size:12px;color:var(--mute)}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:end;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
-th{font-size:13px;color:var(--mute);font-weight:500}
-th:first-child,td:first-child{text-align:start;white-space:normal}
-.pos{color:var(--pos);font-weight:600}.neg{color:var(--neg);font-weight:600}
-.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;min-width:70px}
-.bar i{display:block;height:100%;background:var(--mintink)}
-:root:not([data-theme=dark]) .bar i{background:#0b0b0b}
-.name b{display:block}.name span{font-size:13px;color:var(--mute)}
-.whatif{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px;align-items:center}
-.sl{display:grid;grid-template-columns:110px minmax(0,1fr) 64px;gap:10px;align-items:center;margin:6px 0}
-input[type=range]{padding:0;border:0;accent-color:#0b0b0b;min-height:44px}
-:root[data-theme=dark] input[type=range]{accent-color:var(--mint)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) input[type=range]{accent-color:var(--mint)}}
-.simout{background:var(--mint);color:#0b0b0b;border-radius:14px;padding:20px}
-.simout .big{font-size:clamp(36px,6vw,56px);margin:6px 0}
-.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;align-items:end}
-.plan{display:flex;flex-direction:column;gap:8px}
-.plan div{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;background:var(--card);border-radius:12px;padding:10px 14px}
-details{margin-top:12px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
-footer{padding:24px 0 40px;color:var(--mute);font-size:13px}
-.alerts{display:grid;gap:10px}
-.al{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:start;border-radius:12px;padding:12px 16px;background:var(--card);border-inline-start:6px solid var(--line)}
-.al b{font-size:16px}.al p{margin:0;grid-column:2;color:var(--mute);font-size:15px}
-.al .tag{grid-row:span 2;font-family:"Space Grotesk";font-weight:700;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--line);color:var(--ink);white-space:nowrap;margin-top:2px}
-.al.bad{border-color:var(--neg)}.al.bad .tag{background:var(--neg);color:var(--bg)}
-.al.good{border-color:#3bbf7a}.al.good .tag{background:var(--mint);color:#0b0b0b}
-.al.info{border-color:var(--ink)}
-.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
-.nw{background:var(--card);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
-.nw .m{font-size:13px;color:var(--mute)}.nw b{font-size:16px;line-height:1.3}.nw p{margin:0;font-size:15px}
-.nw .imp{font-size:14px;border-top:1px solid var(--line);padding-top:6px}
-.nw.op{background:var(--mint);color:#0b0b0b}.nw.op .m{color:#0b0b0b;opacity:.7}
-.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:8px}
-.dlg{position:fixed;inset:0;background:#0008;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
-.dlg.on{display:flex}.dlg>div{background:var(--bg);border-radius:14px;padding:20px;max-width:420px;width:100%}
-@media(max-width:820px){.hero .wrap,.whatif{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.sl{grid-template-columns:80px minmax(0,1fr) 56px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.sl{display:grid;grid-template-columns:90px minmax(0,1fr) 56px;gap:10px;align-items:center}
+input[type=range]{padding:0;border:0;background:none;accent-color:#2fbf71;min-height:40px}
+.simout{margin-top:14px;background:var(--mint);color:#0b0b0b;border-radius:16px;padding:16px}
+.simout .num{font-size:36px;margin:2px 0}
+.plan{display:grid;gap:8px}
+.plan div{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;background:var(--bg);border-radius:12px;padding:10px 14px;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:end;padding:10px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12px;color:var(--mute);font-weight:500}
+th:first-child,td:first-child{text-align:start}
+.sub{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.sub h3{font-size:16px;margin-bottom:8px}
+footer{max-width:1120px;margin:0 auto;padding:0 20px calc(30px + env(safe-area-inset-bottom));color:var(--mute);font-size:12px}
+.dlg{position:fixed;inset:0;background:#000a;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.dlg.on{display:flex}.dlg>div{background:var(--card);border-radius:var(--r);padding:20px;max-width:420px;width:100%}
+.empty{grid-column:1/-1}
+
+@media(max-width:860px){.hero .in,main{grid-template-columns:minmax(0,1fr)}.chart{height:150px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7.5em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute)}.stack td:empty{display:none}}
+@media(max-width:480px){.acc>summary span{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 
-<header class="hero">
-  <div class="wrap">
-    <div>
-      <h1>Simulador de mi cartera</h1>
-      <div class="big" id="total">—</div>
-      <div class="kpis">
-        <div><span class="sub">Ganancia / pérdida</span><b id="pl">—</b></div>
-        <div><span class="sub">Rentabilidad</span><b id="plp">—</b></div>
-        <div><span class="sub">Invertido</span><b id="inv">—</b></div>
-      </div>
-      <p class="sub" id="stamp" style="margin:14px 0 0"></p>
+<div class="top"><div class="in">
+  <h1>Mi cartera</h1>
+  <div class="when" id="stamp"></div>
+  <button class="icon" id="refresh" aria-label="Actualizar precios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
+</div></div>
+
+<header class="hero"><div class="in">
+  <div>
+    <div class="lbl">Valor total</div>
+    <div class="total num" id="total">—</div>
+    <div class="chips">
+      <span class="chip" id="today"><small>Hoy</small><span>—</span></span>
+      <span class="chip" id="pl"><small>Total</small><span>—</span></span>
     </div>
-    <div class="chartbox">
-      <div class="lg"><span>━ Valor de la cartera</span><span>┄ Dinero invertido</span></div>
-      <svg id="chart" role="img" aria-label="Evolución del valor de la cartera"></svg>
-    </div>
+    <div class="inv" id="inv"></div>
   </div>
-</header>
+  <div class="chart"><svg id="chart" role="img" aria-label="Evolución del valor de la cartera"></svg></div>
+</div></header>
 
 <main>
-<section id="vacio" hidden>
-  <div class="wrap">
+  <section class="card empty" id="vacio" hidden>
     <h2>Trae tu cartera del PC</h2>
-    <p class="lead">Este dispositivo aún no tiene tus datos. En el simulador del ordenador pulsa «Llevar al móvil» y escanea el código QR con la cámara del iPhone.</p>
-  </div>
-</section>
-<section id="avisos">
-  <div class="wrap">
-    <h2 id="al-title">Avisos del plan</h2>
-    <p class="lead">Según el plan de salida del informe: con las acciones se vende cuando cambia la historia, no por el precio; se toma beneficio en Netflix al subir un 30–50 % y en Nvidia cuando vuelva a un PER normal (unas 1,7 veces el precio de compra). Las nuevas aportaciones van al fondo hasta bajar el peso de Nvidia.</p>
-    <div class="alerts" id="alerts"></div>
-    <details><summary>Ajustar avisos</summary>
-      <div class="rules" id="rules"></div>
-    </details>
-  </div>
-</section>
+    <p class="lead" style="margin:8px 0 0">Este dispositivo aún no tiene tus datos. En el simulador del ordenador abre «Datos y copia», pulsa «Llevar al móvil» y escanea el QR con la cámara del iPhone.</p>
+  </section>
 
-<section id="noticias" hidden>
-  <div class="wrap">
-    <h2>Noticias de tu cartera</h2>
-    <p class="lead" id="nwhen"></p>
-    <div class="news" id="news"></div>
+  <div class="col">
+    <section class="card">
+      <header><h2>Posiciones</h2><span id="pcount"></span></header>
+      <div class="pos-list" id="poslist"></div>
+    </section>
   </div>
-</section>
 
-<section>
-  <div class="wrap">
-    <h2>Precios</h2>
-    <p class="lead" id="plead">Cambia cualquier precio y todo se recalcula al momento. Con «Actualizar» se intentan traer solos: funciona siempre si abres el simulador con <code>python cartera.py</code>, o en cualquier navegador si pones una clave gratuita de Finnhub en «Datos y copia».</p>
-    <div class="grid4" id="prices"></div>
-    <div class="row">
-      <button id="refresh">Actualizar precios</button>
-      <button class="ghost" id="snap">Guardar foto de hoy</button>
-      <span class="status" id="pstatus"></span>
-    </div>
+  <div class="col">
+    <section class="card" id="avisos">
+      <header><h2 id="al-title">Qué hacer</h2></header>
+      <div class="alerts" id="alerts"></div>
+    </section>
+    <section class="card" id="noticias" hidden>
+      <header><h2>Noticias</h2><span id="nwhen"></span></header>
+      <div class="news" id="news"></div>
+    </section>
   </div>
-</section>
 
-<section>
-  <div class="wrap">
-    <h2>Posiciones</h2>
-    <p class="lead">Coste medio en euros con comisiones y cambio de divisa incluidos. «Divisa» es la parte del resultado que viene solo del movimiento euro/dólar.</p>
-    <div class="scroll"><table class="stack" id="ptable"><thead><tr><th>Activo</th><th>Títulos</th><th>Precio medio</th><th>Precio actual</th><th>Valor €</th><th>G/P €</th><th>G/P %</th><th>Divisa €</th><th>Peso</th></tr></thead><tbody></tbody></table></div>
-  </div>
-</section>
+  <section class="more">
+    <h2>Más</h2>
 
-<section>
-  <div class="wrap whatif">
-    <div>
-      <h2>¿Y si…?</h2>
-      <p class="lead">Mueve cada activo para ver cómo quedaría tu cartera. No toca tus datos.</p>
-      <div id="sliders"></div>
-      <div class="row"><button class="ghost mini" id="simreset">Volver a 0 %</button></div>
-    </div>
-    <div class="simout">
-      <div>Valor simulado</div>
-      <div class="big" id="simv">—</div>
-      <div id="simd">—</div>
-    </div>
-  </div>
-</section>
+    <details class="acc"><summary>Precios a mano <span id="psum"></span></summary><div class="body">
+      <p class="lead" id="plead">Se actualizan solos al abrir. Cambia cualquiera para simular y todo se recalcula al momento.</p>
+      <div class="grid" id="prices"></div>
+      <div class="row"><button class="btn ghost" id="snap">Guardar foto en el gráfico</button><span class="status" id="pstatus"></span></div>
+    </div></details>
 
-<section>
-  <div class="wrap">
-    <h2>Próximos tramos</h2>
-    <p class="lead">Compras pendientes o planificadas. Pulsa «Registrar» cuando se ejecuten y se rellenará el formulario de abajo.</p>
-    <div class="plan" id="plan"></div>
-  </div>
-</section>
+    <details class="acc"><summary>Próximos tramos <span id="plsum"></span></summary><div class="body">
+      <p class="lead">Pulsa «Registrar» cuando se ejecute una compra y se rellenará el formulario de Operaciones.</p>
+      <div class="plan" id="plan"></div>
+    </div></details>
 
-<section>
-  <div class="wrap">
-    <h2>Operaciones</h2>
-    <p class="lead">Precio en la moneda del activo (dólares para Netflix y Nvidia, euros para el fondo). La comisión se calcula con la tarifa de MyInvestor (0,12 % mín. 3 € máx. 25 € + 0,30 % de cambio de divisa) y la puedes corregir.</p>
-    <form class="form" id="opform">
-      <div><label for="f-date">Fecha</label><input type="date" id="f-date" required></div>
-      <div><label for="f-a">Activo</label><select id="f-a"></select></div>
-      <div><label for="f-side">Tipo</label><select id="f-side"><option value="buy">Compra</option><option value="sell">Venta</option></select></div>
-      <div><label for="f-qty">Títulos / participaciones</label><input type="number" step="any" min="0" id="f-qty" required></div>
-      <div><label for="f-px">Precio unitario</label><input type="number" step="any" min="0" id="f-px" required></div>
-      <div><label for="f-fx">EUR/USD</label><input type="number" step="any" min="0" id="f-fx"></div>
-      <div><label for="f-fee">Comisiones €</label><input type="number" step="any" min="0" id="f-fee"></div>
-      <div><button type="submit">Añadir operación</button></div>
-    </form>
-    <div class="scroll" style="margin-top:18px"><table class="stack" id="otable"><thead><tr><th>Fecha</th><th>Activo</th><th>Tipo</th><th>Cantidad</th><th>Precio</th><th>EUR/USD</th><th>Comisión €</th><th>Total €</th><th></th></tr></thead><tbody></tbody></table></div>
-    <div class="row"><button class="ghost mini" id="undo" hidden>Deshacer último borrado</button></div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <h2>Datos y copia</h2>
-    <p class="lead" id="dwhere">Todo se guarda en este navegador. Para llevarlo a otro sitio (otro ordenador, el móvil u otro chat), copia los datos y pégalos allí.</p>
-    <div class="row">
-      <button id="tomob">Llevar al móvil</button>
-      <button class="ghost" id="copy">Copiar mis datos</button>
-      <button class="ghost" id="dl">Descargar copia (.json)</button>
-      <span class="status" id="dstatus"></span>
-    </div>
-    <details><summary>Pegar datos de otra copia</summary>
-      <textarea id="imp" placeholder='{"v":1, ...}'></textarea>
-      <div class="row"><button class="ghost" id="doimp">Cargar estos datos</button></div>
-    </details>
-    <details><summary>Añadir otro activo</summary>
-      <div class="form">
-        <div><label for="n-id">Código corto</label><input id="n-id" placeholder="AAPL"></div>
-        <div><label for="n-name">Nombre</label><input id="n-name" placeholder="Apple"></div>
-        <div><label for="n-cur">Moneda</label><select id="n-cur"><option>USD</option><option>EUR</option></select></div>
-        <div><label for="n-y">Símbolo en Yahoo</label><input id="n-y" placeholder="AAPL"></div>
-        <div><button class="ghost" id="addasset" type="button">Añadir activo</button></div>
+    <details class="acc" id="opsacc"><summary>Operaciones <span>Añadir compras y ventas</span></summary><div class="body">
+      <p class="lead">Precio en la moneda del activo. La comisión se calcula con la tarifa de MyInvestor (0,12 %, mín. 3 €, máx. 25 €, + 0,30 % de cambio de divisa) y la puedes corregir.</p>
+      <form class="grid" id="opform">
+        <div><label for="f-date">Fecha</label><input type="date" id="f-date" required></div>
+        <div><label for="f-a">Activo</label><select id="f-a"></select></div>
+        <div><label for="f-side">Tipo</label><select id="f-side"><option value="buy">Compra</option><option value="sell">Venta</option></select></div>
+        <div><label for="f-qty">Títulos / participaciones</label><input type="number" step="any" min="0" id="f-qty" inputmode="decimal" required></div>
+        <div><label for="f-px">Precio unitario</label><input type="number" step="any" min="0" id="f-px" inputmode="decimal" required></div>
+        <div><label for="f-fx">EUR/USD</label><input type="number" step="any" min="0" id="f-fx" inputmode="decimal"></div>
+        <div><label for="f-fee">Comisiones €</label><input type="number" step="any" min="0" id="f-fee" inputmode="decimal"></div>
+        <div style="align-self:end"><button class="btn" type="submit" style="width:100%">Añadir</button></div>
+      </form>
+      <div class="scroll" style="margin-top:16px"><table class="stack" id="otable"><thead><tr><th>Fecha</th><th>Activo</th><th>Tipo</th><th>Cantidad</th><th>Precio</th><th>EUR/USD</th><th>Comisión €</th><th>Total €</th><th></th></tr></thead><tbody></tbody></table></div>
+      <div class="row"><button class="btn ghost mini" id="undo" hidden>Deshacer último borrado</button></div>
+      <div class="sub"><h3>Detalle por posición</h3>
+        <div class="scroll"><table class="stack" id="ptable"><thead><tr><th>Activo</th><th>Títulos</th><th>Precio medio</th><th>Coste €</th><th>Valor €</th><th>G/P €</th><th>Divisa €</th></tr></thead><tbody></tbody></table></div>
+        <p class="status" style="margin:8px 0 0">Coste con comisiones y cambio incluidos. «Divisa» es la parte del resultado que viene solo del euro/dólar.</p>
       </div>
-    </details>
-    <details><summary>Precios automáticos en cualquier navegador (Finnhub)</summary>
-      <p class="lead">Crea una clave gratis en finnhub.io y pégala aquí. Sirve para acciones de EE. UU.; el cambio EUR/USD sale del BCE y el fondo se actualiza a mano o con el lanzador de Python.</p>
-      <div class="row" style="margin-top:0"><input id="fhkey" type="password" autocomplete="off" style="max-width:360px" placeholder="clave de Finnhub"><button class="ghost" id="savekey">Guardar clave</button></div>
-    </details>
-    <details><summary>Empezar de cero</summary>
-      <div class="row"><button class="ghost" id="reset">Volver a los datos iniciales</button></div>
-    </details>
-  </div>
-</section>
+    </div></details>
+
+    <details class="acc"><summary>Ajustar avisos <span>Umbrales del plan</span></summary><div class="body">
+      <p class="lead">Del plan de salida del informe: con las acciones se vende cuando cambia la historia, no por el precio; beneficio en Netflix al subir un 30–50 % y en Nvidia cuando vuelva a un PER normal (unas 1,7 veces el precio de compra). Las nuevas aportaciones, al fondo.</p>
+      <div class="grid" id="rules"></div>
+    </div></details>
+
+    <details class="acc"><summary>Datos y copia <span id="dsum">Llevar al móvil, copias</span></summary><div class="body">
+      <p class="lead" id="dwhere">Todo se guarda en este navegador. Para llevarlo a otro sitio, usa «Llevar al móvil» o copia los datos.</p>
+      <div class="row" style="margin-top:0">
+        <button class="btn" id="tomob">Llevar al móvil</button>
+        <button class="btn ghost" id="copy">Copiar mis datos</button>
+        <button class="btn ghost" id="dl">Descargar copia</button>
+      </div>
+      <p class="status" id="dstatus"></p>
+      <div class="sub"><h3>Pegar datos de otra copia</h3>
+        <textarea id="imp" placeholder='{"v":1, ...}'></textarea>
+        <div class="row"><button class="btn ghost" id="doimp">Cargar estos datos</button></div>
+      </div>
+      <div class="sub"><h3>Añadir otro activo</h3>
+        <div class="grid">
+          <div><label for="n-id">Código corto</label><input id="n-id" placeholder="AAPL"></div>
+          <div><label for="n-name">Nombre</label><input id="n-name" placeholder="Apple"></div>
+          <div><label for="n-cur">Moneda</label><select id="n-cur"><option>USD</option><option>EUR</option></select></div>
+          <div><label for="n-y">Símbolo en Yahoo</label><input id="n-y" placeholder="AAPL"></div>
+        </div>
+        <div class="row"><button class="btn ghost" id="addasset" type="button">Añadir activo</button></div>
+      </div>
+      <div class="sub"><h3>Precios en tiempo real (opcional)</h3>
+        <p class="lead">Con una clave gratuita de finnhub.io, Netflix y Nvidia se actualizan al segundo en vez de cada 20 minutos.</p>
+        <div class="row" style="margin-top:0"><input id="fhkey" type="password" autocomplete="off" style="max-width:320px" placeholder="clave de Finnhub"><button class="btn ghost" id="savekey">Guardar clave</button></div>
+      </div>
+      <div class="sub"><h3>Empezar de cero</h3>
+        <div class="row" style="margin-top:0"><button class="btn ghost" id="reset">Volver a los datos iniciales</button></div>
+      </div>
+    </div></details>
+  </section>
 </main>
 
-<footer><div class="wrap">Simulación personal, no conectada a ningún bróker. Datos iniciales: compras del 17 dic 2026 al precio medio de 19:00 a 20:00 (Yahoo Finance, velas de 5 min). El fondo IE000ZYRH0Q7 aparece como tramo pendiente hasta que la gestora ejecute la orden; regístralo entonces con las participaciones y el valor liquidativo que te confirme MyInvestor.</div></footer>
+<footer>Simulación personal, no conectada a ningún bróker y sin valor de asesoramiento. Precios de Yahoo Finance con hasta 20 minutos de retraso.</footer>
 
-<div class="dlg" id="qrdlg"><div style="max-width:440px">
-  <h2 style="font-size:24px">Escanéalo con el iPhone</h2>
-  <p class="lead" style="margin:6px 0 12px">Abre la cámara, apunta al código y toca el enlace. Lleva tu cartera tal como está ahora; tus datos van dentro del enlace, no se suben a ningún sitio.</p>
-  <div id="qrbox" style="background:#fff;padding:12px;border-radius:12px;display:flex;justify-content:center"></div>
-  <div id="qrurl" class="row" hidden><label for="murl" style="width:100%">Dirección de tu web del móvil</label><input id="murl" placeholder="https://usuario.github.io/cartera/"><button class="ghost" id="murlok">Guardar</button></div>
-  <div class="row"><button class="ghost" id="qrcopy">Copiar enlace</button><button id="qrclose">Cerrar</button></div>
+<div class="dlg" id="qrdlg"><div>
+  <h2>Escanéalo con el iPhone</h2>
+  <p class="lead" style="margin:8px 0 12px">Abre la cámara, apunta al código y toca el enlace. Tu cartera va dentro del enlace; no se sube a ningún sitio.</p>
+  <div id="qrbox" style="background:#fff;padding:12px;border-radius:14px;display:flex;justify-content:center"></div>
+  <div id="qrurl" class="row" hidden><label for="murl" style="width:100%">Dirección de tu web del móvil</label><input id="murl" placeholder="https://usuario.github.io/cartera/"><button class="btn ghost" id="murlok">Guardar</button></div>
+  <div class="row"><button class="btn ghost" id="qrcopy">Copiar enlace</button><button class="btn" id="qrclose">Cerrar</button></div>
   <p class="status" id="qrst"></p>
 </div></div>
-<div class="dlg" id="dlg"><div><p id="dlgt"></p><div class="row"><button id="dlgok">Sí</button><button class="ghost" id="dlgno">Cancelar</button></div></div></div>
+<div class="dlg" id="dlg"><div><p id="dlgt" style="margin-top:0"></p><div class="row"><button class="btn" id="dlgok">Sí</button><button class="btn ghost" id="dlgno">Cancelar</button></div></div></div>
 
 <script>
 {
@@ -323,21 +352,38 @@ function invested(s){const P=positions(s);let c=0;for(const a in P)c+=P[a].cost;
 
 function renderPrices(){
   const items=[...Object.keys(S.assets).map(a=>({id:a,l:S.assets[a].name+' ('+(S.assets[a].cur==='USD'?'$':'€')+')'})),{id:'EURUSD',l:'Cambio EUR/USD'}];
-  $('prices').innerHTML=items.map(i=>`<div class="pc"><label for="px-${esc(i.id)}">${esc(i.l)}</label><input type="number" step="any" min="0" id="px-${esc(i.id)}" data-a="${esc(i.id)}" value="${esc(S.prices[i.id]??'')}"></div>`).join('');
+  $('prices').innerHTML=items.map(i=>`<div><label for="px-${esc(i.id)}">${esc(i.l)}</label><input type="number" step="any" min="0" id="px-${esc(i.id)}" data-a="${esc(i.id)}" value="${esc(S.prices[i.id]??'')}"></div>`).join('');
 }
+const LOGO={NFLX:['#e50914','N'],NVDA:['#76b900','NV'],IWDW:['#2b4a8b','W']};
+const logo=a=>{const L=LOGO[a];if(L)return L;let x=0;for(const c of a)x=(x*31+c.charCodeAt(0))%360;return[`hsl(${x} 45% 42%)`,a.slice(0,2)]};
+const pxf=(a,v)=>num(v,S.assets[a]?.cur==='EUR'?3:2)+(S.assets[a]?.cur==='USD'?' $':' €');
 function renderAll(){
   const P=positions(S),tot=value(S),inv=invested(S);
   let real=0;for(const a in P)real+=P[a].real;
   const pl=tot-inv+real;
+  let day=0,dayBase=0;const td=today();
+  for(const a in P){const pc=S.prev?.[a],q=P[a].qty;if(!(q>0&&pc>0))continue;
+    let qt=0,bt=0;S.ops.forEach(o=>{if(o.a===a&&o.side==='buy'&&o.date===td){qt+=o.qty;bt+=o.qty*o.px}});qt=Math.min(qt,q);
+    const base=(q-qt)*pc+(qt?bt*qt/S.ops.filter(o=>o.a===a&&o.side==='buy'&&o.date===td).reduce((s,o)=>s+o.qty,0):0);
+    day+=(q*S.prices[a]-base)/fxOf(S,a);dayBase+=base/fxOf(S,a)}
   $('total').textContent=eur(tot);
-  $('pl').textContent=sgn(pl,eur);$('pl').className=cls(pl);
-  $('plp').textContent=inv?sgn(pl/inv*100,n=>num(n)+' %'):'—';$('plp').className=cls(pl);
-  $('inv').textContent=eur(inv);
-  $('stamp').textContent='Precios del '+new Date(S.ptime).toLocaleString('es-ES',{dateStyle:'medium',timeStyle:'short'});
-  $('ptable').tBodies[0].innerHTML=Object.keys(S.assets).filter(a=>P[a].qty>0).map(a=>{
-    const A=S.assets[a],p=P[a],fx=fxOf(S,a),v=p.qty*S.prices[a]/fx,g=v-p.cost,cur=A.cur==='USD'?' $':' €';
-    const fxe=A.cur==='USD'?p.qty*S.prices[a]/fx-p.qty*S.prices[a]*(p.costFx/p.costL):0;
-    return `<tr><td class="name"><b>${esc(A.name)}</b><span>${esc(a)}${A.note?' · '+esc(A.note):''}</span></td><td>${num(p.qty,p.qty%1?2:0)}</td><td>${num(p.costL/p.qty,A.cur==='EUR'?3:2)+cur}</td><td>${num(S.prices[a],A.cur==='EUR'?3:2)+cur}</td><td>${eur(v)}</td><td class="${cls(g)}">${sgn(g,eur)}</td><td class="${cls(g)}">${sgn(g/p.cost*100,n=>num(n)+' %')}</td><td class="${cls(fxe)}">${A.cur==='USD'?sgn(fxe,eur):'—'}</td><td><div class="bar"><i style="width:${tot?(v/tot*100).toFixed(1):0}%"></i></div>${tot?num(v/tot*100,0)+' %':''}</td></tr>`}).join('');
+  const chip=(id,v,pct)=>{const e=$(id);e.className='chip '+cls(v);e.lastElementChild.textContent=sgn(v,eur)+(isFinite(pct)?' · '+sgn(pct,n=>num(n)+' %'):'')};
+  chip('pl',pl,inv?pl/inv*100:NaN);
+  $('today').hidden=!dayBase;if(dayBase)chip('today',day,day/dayBase*100);
+  $('inv').textContent=inv?'Invertido '+eur(inv,0):'';
+  const pt=new Date(S.ptime),same=pt.toDateString()===new Date().toDateString();
+  $('stamp').textContent=same?'Act. '+pt.toLocaleTimeString('es-ES',{timeStyle:'short'}):pt.toLocaleDateString('es-ES',{day:'numeric',month:'short'})+', '+pt.toLocaleTimeString('es-ES',{timeStyle:'short'});
+  const held=Object.keys(S.assets).filter(a=>P[a].qty>0);
+  const pend=S.plan.filter(p=>!p.done&&!(P[p.a]?.qty>0)&&dayDiff(p.date)<=7);
+  $('pcount').textContent=held.length?held.length+(held.length===1?' activo':' activos'):'';
+  $('poslist').innerHTML=held.map(a=>{
+    const A=S.assets[a],p=P[a],fx=fxOf(S,a),v=p.qty*S.prices[a]/fx,g=v-p.cost,gp=g/p.cost*100,[col,ini]=logo(a),pc=S.prev?.[a],dch=pc>0?(S.prices[a]/pc-1)*100:NaN;
+    return `<div class="ps"><div class="logo" style="background:${col}">${esc(ini)}</div><div class="n">${esc(A.name)}</div><div class="v">${eur(v)}</div><div class="d">${num(p.qty,p.qty%1?2:0)} ${a==='IWDW'||A.cur==='EUR'&&p.qty%1?'part.':'títulos'} · medio ${esc(pxf(a,p.costL/p.qty))}</div><div class="g ${cls(g)}">${sgn(g,eur)} · ${sgn(gp,n=>num(n,1)+' %')}</div><div class="px"><span><b>${esc(pxf(a,S.prices[a]))}</b>${isFinite(dch)?` <span class="tag ${cls(dch)}">${sgn(dch,n=>num(n,1)+' %')} hoy</span>`:''}</span><span style="display:flex;align-items:center;gap:8px"><span class="bar"><i style="width:${tot?(v/tot*100).toFixed(1):0}%"></i></span>${tot?num(v/tot*100,0)+' %':''}</span></div></div>`}).join('')+
+    pend.map(p=>{const A=S.assets[p.a]||{name:p.a},[,ini]=logo(p.a);return `<div class="ps pend"><div class="logo">${esc(ini)}</div><div class="n">${esc(A.name)}</div><div class="v">${eur(p.eur,0)}</div><div class="d">Pendiente · ${esc(enDias(dayDiff(p.date)))}</div><div class="g"></div></div>`}).join('')||'<p class="status" style="margin:0">Sin posiciones todavía.</p>';
+  $('ptable').tBodies[0].innerHTML=held.map(a=>{const A=S.assets[a],p=P[a],fx=fxOf(S,a),v=p.qty*S.prices[a]/fx,g=v-p.cost,fxe=A.cur==='USD'?v-p.qty*S.prices[a]*(p.costFx/p.costL):0;
+    return `<tr><td>${esc(A.name.split(' ')[0])}</td><td>${num(p.qty,p.qty%1?2:0)}</td><td>${esc(pxf(a,p.costL/p.qty))}</td><td>${eur(p.cost)}</td><td>${eur(v)}</td><td class="${cls(g)}">${sgn(g,eur)}</td><td class="${cls(fxe)}">${A.cur==='USD'?sgn(fxe,eur):'—'}</td></tr>`}).join('');
+  $('psum').textContent=held.map(a=>a+' '+pxf(a,S.prices[a])).join(' · ');
+  const np=S.plan.filter(p=>!p.done).length;$('plsum').textContent=np?np+(np===1?' pendiente':' pendientes'):'Ninguno';
   $('vacio').hidden=S.ops.length>0;
   renderOps();renderPlan();renderSim();renderAlerts();draw();
 }
@@ -370,8 +416,8 @@ function alerts(){
 }
 function renderAlerts(){
   const a=alerts(),order={bad:0,good:1,info:2};a.sort((x,y)=>order[x.l]-order[y.l]);
-  $('al-title').textContent=a.length?(a.length===1?'1 aviso del plan':a.length+' avisos del plan'):'Todo según el plan';
-  $('alerts').innerHTML=a.map(x=>`<div class="al ${x.l}"><span class="tag">${esc(x.tag)}</span><b>${esc(x.t)}</b><p>${esc(x.d)}</p></div>`).join('')||'<div class="al info"><span class="tag">OK</span><b>Sin avisos</b><p>Ninguna posición ha llegado a sus límites y no hay tramos ni fechas clave en los próximos días.</p></div>';
+  $('al-title').textContent='Qué hacer';
+  $('alerts').innerHTML=a.map(x=>`<div class="al ${x.l}"><i></i><b>${esc(x.t)}</b><p>${esc(x.d)}</p></div>`).join('')||'<div class="ok">Nada que hacer: todo va según el plan.</div>';
 }
 const RULES=[['r-tp-NFLX','Toma de beneficio Netflix (+%)',r=>r.tp.NFLX,(r,v)=>r.tp.NFLX=v],['r-tp-NVDA','Toma de beneficio Nvidia (+%)',r=>r.tp.NVDA,(r,v)=>r.tp.NVDA=v],['r-rev','Revisar la historia si cae (%)',r=>r.review,(r,v)=>r.review=v],['r-w-NVDA','Peso máximo de Nvidia (%)',r=>r.maxW.NVDA,(r,v)=>r.maxW.NVDA=v],['r-fx','Aviso si el euro se mueve (%)',r=>r.fx,(r,v)=>r.fx=v],['r-soon','Avisar de tramos y fechas con (días)',r=>r.soon,(r,v)=>r.soon=v]];
 function renderRules(){S.rules.tp||={};S.rules.maxW||={};$('rules').innerHTML=RULES.map(([id,l,g])=>`<div><label for="${id}">${esc(l)}</label><input type="number" step="any" id="${id}" value="${esc(g(S.rules)??'')}"></div>`).join('')}
@@ -379,39 +425,41 @@ function renderOps(){
   $('f-a').innerHTML=Object.keys(S.assets).map(a=>`<option value="${esc(a)}">${esc(S.assets[a].name)}</option>`).join('');
   $('otable').tBodies[0].innerHTML=[...S.ops].sort((a,b)=>b.date.localeCompare(a.date)).map(o=>{
     const A=S.assets[o.a]||{name:o.a,cur:'EUR'},fx=A.cur==='USD'?+o.fx||1:1,t=o.qty*o.px/fx+(o.side==='buy'?1:-1)*(+o.fee||0);
-    return `<tr><td>${esc(new Date(o.date+'T12:00').toLocaleDateString('es-ES'))}</td><td>${esc(A.name)}</td><td>${o.side==='buy'?'Compra':'Venta'}</td><td>${num(o.qty,o.qty%1?2:0)}</td><td>${num(o.px,3)} ${A.cur==='USD'?'$':'€'}</td><td>${A.cur==='USD'?num(fx,4):'—'}</td><td>${num(+o.fee||0)}</td><td>${eur(t)}</td><td><button class="ghost mini" data-del="${esc(o.id)}" aria-label="Borrar operación">Borrar</button></td></tr>`}).join('');
+    return `<tr><td>${esc(new Date(o.date+'T12:00').toLocaleDateString('es-ES'))}</td><td>${esc(A.name)}</td><td>${o.side==='buy'?'Compra':'Venta'}</td><td>${num(o.qty,o.qty%1?2:0)}</td><td>${num(o.px,3)} ${A.cur==='USD'?'$':'€'}</td><td>${A.cur==='USD'?num(fx,4):'—'}</td><td>${num(+o.fee||0)}</td><td>${eur(t)}</td><td><button class="btn ghost mini" data-del="${esc(o.id)}" aria-label="Borrar operación">Borrar</button></td></tr>`}).join('');
 }
 function renderPlan(){
-  $('plan').innerHTML=S.plan.map(p=>`<div><span><b>${esc(new Date(p.date+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'short'}))}</b> · ${esc(p.txt)} · ${eur(p.eur,0)}</span>${p.done?'<span class="pos">Hecho</span>':`<button class="ghost mini" data-plan="${esc(p.id)}">Registrar</button>`}</div>`).join('')||'<p class="lead">Sin tramos pendientes.</p>';
+  $('plan').innerHTML=S.plan.map(p=>`<div><span><b>${esc(new Date(p.date+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'short'}))}</b> · ${esc(p.txt)} · ${eur(p.eur,0)}</span>${p.done?'<span class="pos">Hecho</span>':`<button class="btn ghost mini" data-plan="${esc(p.id)}">Registrar</button>`}</div>`).join('')||'<p class="lead">Sin tramos pendientes.</p>';
 }
-function renderSliders(){
+function renderSliders(){if(!$('sliders'))return;
   $('sliders').innerHTML=Object.keys(S.assets).map(a=>`<div class="sl"><label for="sim-${esc(a)}" style="margin:0">${esc(S.assets[a].name.split(' ')[0])}</label><input type="range" min="-50" max="100" step="1" value="${sim[a]||0}" id="sim-${esc(a)}" data-a="${esc(a)}"><span id="simt-${esc(a)}">${sgn(sim[a]||0,n=>n+' %')}</span></div>`).join('')+`<div class="sl"><label for="sim-EURUSD" style="margin:0">Dólar</label><input type="range" min="-20" max="20" step="1" value="${sim.EURUSD||0}" id="sim-EURUSD" data-a="EURUSD"><span id="simt-EURUSD">${sgn(sim.EURUSD||0,n=>n+' %')}</span></div>`;
 }
-function renderSim(){
+function renderSim(){if(!$('simv'))return;
   const s=clone(S);s.prices.EURUSD=S.prices.EURUSD/(1+(sim.EURUSD||0)/100);
   const v=value(s,sim),now=value(S),inv=invested(S),d=v-now;
   $('simv').textContent=eur(v);
   $('simd').innerHTML=`${esc(sgn(d,eur))} frente a hoy · ${esc(sgn((v-inv)/inv*100,n=>num(n)+' %'))} sobre lo invertido`;
 }
 function draw(){
-  const svg=$('chart'),W=svg.clientWidth||600,H=svg.clientHeight||240,pl=8,pr=70,pt=14,pb=26;
+  const svg=$('chart'),W=svg.clientWidth||600,H=svg.clientHeight||170,pl=2,pr=64,pt=10,pb=22;
   const h=S.hist.length?S.hist:[{t:S.ptime,v:value(S),c:invested(S)}];
-  const pts=h.length===1?[h[0],{...h[0],t:new Date(Date.parse(h[0].t)+36e5).toISOString()}]:h;
+  const pts=h.length===1?[{...h[0],t:new Date(Date.parse(h[0].t)-36e5).toISOString()},h[0]]:h;
   const xs=pts.map(p=>Date.parse(p.t)),ys=pts.flatMap(p=>[p.v,p.c]);
   let x0=Math.min(...xs),x1=Math.max(...xs);if(x1===x0)x1=x0+1;
-  let y0=Math.min(...ys),y1=Math.max(...ys);if(y1-y0<1e-9){y0-=1;y1+=1}const pad=Math.max((y1-y0)*.15,y1*.01);y0-=pad;y1+=pad;
+  let y0=Math.min(...ys),y1=Math.max(...ys);if(y1-y0<1e-9){y0-=1;y1+=1}const pad=Math.max((y1-y0)*.18,y1*.004);y0-=pad;y1+=pad;
   const X=t=>pl+(t-x0)/(x1-x0)*(W-pl-pr),Y=v=>pt+(1-(v-y0)/(y1-y0))*(H-pt-pb);
   const line=k=>pts.map((p,i)=>(i?'L':'M')+X(Date.parse(p.t)).toFixed(1)+' '+Y(p[k]).toFixed(1)).join(' ');
-  const last=pts[pts.length-1],up=last.v>=last.c;
-  const col=up?'var(--pos)':'var(--neg)';
-  const area=line('v')+` L${X(Date.parse(last.t)).toFixed(1)} ${H-pb} L${X(Date.parse(pts[0].t)).toFixed(1)} ${H-pb} Z`;
+  const last=pts[pts.length-1],lx=X(Date.parse(last.t)),ly=Y(last.v),cy=Y(last.c);
+  const area=line('v')+` L${lx.toFixed(1)} ${H-pb} L${X(Date.parse(pts[0].t)).toFixed(1)} ${H-pb} Z`;
   const f=d=>new Date(d).toLocaleDateString('es-ES',{day:'numeric',month:'short'});
+  const sep=Math.abs(ly-cy)>14;
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  svg.innerHTML=`<path d="${area}" fill="${col}" opacity=".12"/><path d="${line('c')}" fill="none" stroke="var(--mute)" stroke-dasharray="5 5" stroke-width="1.5"/><path d="${line('v')}" fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round"/>`+
-  h.map(p=>`<circle cx="${X(Date.parse(p.t)).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="3.5" fill="${col}"><title>${esc(new Date(p.t).toLocaleString('es-ES'))}: ${esc(eur(p.v))}</title></circle>`).join('')+
-  `<text x="${W-pr+8}" y="${Y(last.v)+5}" font-size="13" font-weight="600" fill="currentColor">${esc(eur(last.v,0))}</text>`+
-  `<text x="${pl}" y="${H-6}" font-size="12" fill="var(--mute)">${esc(f(pts[0].t))}</text><text x="${W-pr}" y="${H-6}" font-size="12" fill="var(--mute)" text-anchor="end">${esc(f(last.t))}</text>`+
-  (h.length<2?`<text x="${(W-pr)/2}" y="${pt+16}" font-size="13" fill="var(--mute)" text-anchor="middle">Cada actualización de precios añade un punto</text>`:'');
+  svg.innerHTML=`<defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".16"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>`+
+  `<path d="${area}" fill="url(#ga)"/><path d="${line('c')}" fill="none" stroke="currentColor" stroke-opacity=".38" stroke-dasharray="4 5" stroke-width="1.5"/>`+
+  `<path d="${line('v')}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>`+
+  `<circle cx="${lx}" cy="${ly}" r="5" fill="currentColor"/><circle cx="${lx}" cy="${ly}" r="10" fill="currentColor" opacity=".15"/>`+
+  `<text x="${lx+12}" y="${ly+4}" font-size="13" font-weight="600" fill="currentColor">${esc(eur(last.v,0))}</text>`+
+  (sep?`<text x="${lx+12}" y="${cy+4}" font-size="11" fill="currentColor" opacity=".6">Invertido</text>`:'')+
+  `<text x="${pl}" y="${H-4}" font-size="11" fill="currentColor" opacity=".6">${esc(f(pts[0].t))}</text><text x="${lx}" y="${H-4}" font-size="11" fill="currentColor" opacity=".6" text-anchor="end">${esc(h.length<2?'cada actualización suma un punto':f(last.t))}</text>`;
 }
 function snapshot(){
   const p={t:S.ptime,v:value(S),c:invested(S)};
@@ -424,19 +472,22 @@ function commit(){save();renderAll()}
 /* precios automáticos */
 async function getJSON(u,ms=6000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}}
 async function refresh(auto){
-  $('pstatus').textContent='Buscando precios…';
-  const got={};let src='';
+  $('pstatus').textContent='Buscando precios…';$('refresh').classList.add('spin');
+  try{await doRefresh(auto)}finally{$('refresh').classList.remove('spin')}
+}
+async function doRefresh(auto){
+  const got={},pc={};let src='',ptime=null;
   try{
     const syms=Object.entries(S.assets).map(([k,a])=>k+':'+(a.yahoo||k)).join(',');
     const j=await getJSON('api/quotes?s='+encodeURIComponent(syms+',EURUSD:EURUSD=X'));
-    for(const k in j)if(+j[k]>0)got[k]=+j[k];src='Yahoo Finance (lanzador Python)';
+    for(const k in j)if(k!=='_pc'&&+j[k]>0)got[k]=+j[k];for(const k in (j._pc||{}))if(+j._pc[k]>0)pc[k]=+j._pc[k];src='Yahoo Finance';
   }catch(e){}
   if(!Object.keys(got).length){
     try{
       const j=await getJSON('precios.json?'+Date.now());
-      for(const [k,a] of Object.entries(S.assets)){const v=j.p?.[a.yahoo||k];if(+v>0)got[k]=+v}
+      for(const [k,a] of Object.entries(S.assets)){const s=a.yahoo||k,v=j.p?.[s];if(+v>0)got[k]=+v;if(+j.pc?.[s]>0)pc[k]=+j.pc[s]}
       if(+j.p?.['EURUSD=X']>0)got.EURUSD=+j.p['EURUSD=X'];
-      if(Object.keys(got).length)src='GitHub ('+new Date(j.t).toLocaleTimeString('es-ES',{timeStyle:'short'})+')';
+      if(Object.keys(got).length){src='GitHub';ptime=j.t}
     }catch(e){}
   }
   if(!Object.keys(got).length&&key){
@@ -444,11 +495,11 @@ async function refresh(auto){
       const fx=await getJSON('https://api.frankfurter.app/latest?from=EUR&to=USD');if(fx?.rates?.USD)got.EURUSD=fx.rates.USD;
     }catch(e){}
     for(const [k,a] of Object.entries(S.assets)){if(a.cur!=='USD')continue;
-      try{const q=await getJSON('https://finnhub.io/api/v1/quote?symbol='+encodeURIComponent(a.yahoo||k)+'&token='+encodeURIComponent(key));if(q?.c>0)got[k]=q.c}catch(e){}}
+      try{const q=await getJSON('https://finnhub.io/api/v1/quote?symbol='+encodeURIComponent(a.yahoo||k)+'&token='+encodeURIComponent(key));if(q?.c>0){got[k]=q.c;if(q.pc>0)pc[k]=q.pc}}catch(e){}}
     if(Object.keys(got).length)src='Finnhub + BCE';
   }
   if(!Object.keys(got).length){$('pstatus').textContent=auto?'Precios guardados. Para traerlos solos, abre con el lanzador de Python o añade una clave de Finnhub.':'No he podido traer precios aquí. Escríbelos a mano arriba.';return}
-  Object.assign(S.prices,got);S.ptime=new Date().toISOString();snapshot();renderPrices();commit();
+  Object.assign(S.prices,got);S.prev={...(S.prev||{}),...pc};S.ptime=ptime&&Date.parse(ptime)>Date.parse(S.ptime)?ptime:new Date().toISOString();snapshot();renderPrices();commit();
   $('pstatus').textContent='Actualizado: '+Object.keys(got).length+' precios de '+src+'.';
 }
 
@@ -463,8 +514,6 @@ $('prices').addEventListener('change',e=>{const a=e.target.dataset.a;if(!a)retur
 $('refresh').onclick=()=>refresh(false);
 $('rules').addEventListener('change',e=>{const r=RULES.find(x=>x[0]===e.target.id);const v=parseFloat(e.target.value);if(r&&isFinite(v)){r[3](S.rules,v);commit()}});
 $('snap').onclick=()=>{S.ptime=new Date().toISOString();snapshot();commit();$('pstatus').textContent='Foto guardada en el gráfico.'};
-$('sliders').addEventListener('input',e=>{const a=e.target.dataset.a;if(!a)return;sim[a]=+e.target.value;$('simt-'+a).textContent=sgn(sim[a],n=>n+' %');renderSim()});
-$('simreset').onclick=()=>{sim={};renderSliders();renderSim()};
 
 function feeFor(a,qty,px,fx,side){
   const A=S.assets[a];if(!A||a==='IWDW'||!qty||!px)return 0;
@@ -487,7 +536,7 @@ $('undo').onclick=()=>{if(lastDeleted){S.ops.push(lastDeleted);lastDeleted=null;
 let pendingPlan=null;
 $('plan').addEventListener('click',e=>{const id=e.target.dataset.plan;if(!id)return;const p=S.plan.find(x=>x.id===id);pendingPlan=id;
   $('f-date').value=today();$('f-a').value=p.a;$('f-side').value='buy';const px=S.prices[p.a],fx=S.assets[p.a].cur==='USD'?S.prices.EURUSD:1;
-  $('f-px').value=px;$('f-fx').value=S.prices.EURUSD;$('f-qty').value=p.a==='IWDW'?(p.eur/px).toFixed(2):Math.floor(p.eur*fx/px);autoFee();$('opform').scrollIntoView({behavior:'smooth'});$('f-qty').focus()});
+  $('f-px').value=px;$('f-fx').value=S.prices.EURUSD;$('f-qty').value=p.a==='IWDW'?(p.eur/px).toFixed(2):Math.floor(p.eur*fx/px);autoFee();$('opsacc').open=true;$('opform').scrollIntoView({behavior:'smooth',block:'center'});$('f-qty').focus()});
 
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(S));$('dstatus').textContent='Copiado. Pégalo en «Pegar datos» en el otro sitio.'}catch(e){$('imp').value=JSON.stringify(S);$('imp').closest('details').open=true;$('dstatus').textContent='No me deja copiar: tienes los datos en el cuadro de abajo.'}};
 $('dl').onclick=()=>{try{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download='mi-cartera-'+today()+'.json';document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);$('dstatus').textContent='Si no se descarga aquí, usa «Copiar mis datos».'}catch(e){$('dstatus').textContent='Aquí no se puede descargar: usa «Copiar mis datos».'}};
@@ -541,14 +590,14 @@ async function importHash(){
 async function loadNews(){
   try{
     const j=await getJSON('noticias.json?'+Date.now());const items=[...(j.oportunidades||[]).map(x=>({...x,op:1})),...(j.items||[])];if(!items.length)return;
-    $('nwhen').textContent='Actualizadas el '+new Date(j.t).toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'})+'. Resumen para tu cartera, no es asesoramiento financiero.';
-    $('news').innerHTML=items.map(x=>`<article class="nw${x.op?' op':''}"><span class="m">${esc(x.op?'Oportunidad':(x.tema||''))}${x.fecha?' · '+esc(new Date(x.fecha+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'short'})):''}</span><b>${esc(x.titulo||'')}</b><p>${esc(x.resumen||'')}</p>${x.impacto?`<p class="imp">${esc(x.impacto)}</p>`:''}${/^https:\/\//.test(x.url||'')?`<a href="${esc(x.url)}" target="_blank" rel="noopener">Fuente</a>`:''}</article>`).join('');
+    $('nwhen').textContent=new Date(j.t).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'});
+    $('news').innerHTML=items.map(x=>`<article class="nw${x.op?' op':''}"><span class="m">${esc(x.op?'Oportunidad':(x.tema||''))}${x.fecha?' · '+esc(new Date(x.fecha+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'short'})):''}</span><b>${esc(x.titulo||'')}</b><p>${esc(x.resumen||'')}</p>${x.impacto?`<p class="imp">${esc(x.impacto)}</p>`:''}${/^https:\/\//.test(x.url||'')?`<a href="${esc(x.url)}" target="_blank" rel="noopener">Leer fuente</a>`:''}</article>`).join('');
     $('noticias').hidden=false;
   }catch(e){}
 }
 
 /* arranque */
-if(/github\.io|pages\.dev$/.test(location.hostname))$('plead').textContent='Se actualizan solos cada vez que abres la app (GitHub los renueva cada 20 minutos con el mercado abierto). También puedes cambiar cualquier precio a mano para simular.';
+if(/github\.io|pages\.dev$/.test(location.hostname))$('plead').textContent='Se actualizan solos al abrir la app (GitHub los renueva cada 20 minutos con la bolsa abierta). Cambia cualquiera para simular.';
 S=load();
 try{key=localStorage.getItem(KEY+'.fh')||''}catch(e){}
 renderRules();renderPrices();renderSliders();renderAll();resetForm();

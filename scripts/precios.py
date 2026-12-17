@@ -16,7 +16,7 @@ def price(sym):
            + urllib.parse.quote(sym) + "?range=1d&interval=5m")
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=15) as r:
         meta = json.load(r)["chart"]["result"][0]["meta"]
-    return meta.get("regularMarketPrice"), meta.get("regularMarketTime")
+    return meta.get("regularMarketPrice"), meta.get("regularMarketTime"), meta.get("chartPreviousClose")
 
 
 def main():
@@ -26,12 +26,14 @@ def main():
     try:
         old = json.load(open(path, encoding="utf-8"))
     except Exception:
-        old = {"p": {}, "tm": {}}
-    out = {"p": dict(old.get("p", {})), "tm": dict(old.get("tm", {}))}
+        old = {"p": {}, "tm": {}, "pc": {}}
+    out = {"p": dict(old.get("p", {})), "tm": dict(old.get("tm", {})), "pc": dict(old.get("pc", {}))}
     for s in syms:
         for intento in range(3):
             try:
-                p, tm = price(s)
+                p, tm, pc = price(s)
+                if pc:
+                    out["pc"][s] = pc
                 if p:
                     out["p"][s] = p
                     out["tm"][s] = tm
@@ -39,7 +41,7 @@ def main():
             except Exception as e:
                 print(f"aviso {s}: {e}")
                 time.sleep(3)
-    if out["p"] == old.get("p") and out["tm"] == old.get("tm"):
+    if out["p"] == old.get("p") and out["tm"] == old.get("tm") and out["pc"] == old.get("pc"):
         print("sin cambios")
         return
     out["t"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
