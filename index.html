@@ -202,11 +202,11 @@ footer{max-width:1120px;margin:0 auto;padding:0 20px calc(30px + env(safe-area-i
     </div></details>
 
     <details class="acc"><summary>Próximos tramos <span id="plsum"></span></summary><div class="body">
-      <p class="lead">Pulsa «Registrar» cuando se ejecute una compra y se rellenará el formulario de Operaciones.</p>
+      <p class="lead">Cuando se ejecute una compra, díselo a Claude y te pasará el enlace para actualizar la app.</p>
       <div class="plan" id="plan"></div>
     </div></details>
 
-    <details class="acc" id="opsacc"><summary>Operaciones <span>Añadir compras y ventas</span></summary><div class="body">
+    <details class="acc" id="opsacc" hidden><summary>Operaciones <span>Añadir compras y ventas</span></summary><div class="body">
       <p class="lead">Precio en la moneda del activo. La comisión se calcula con la tarifa de MyInvestor (0,12 %, mín. 3 €, máx. 25 €, + 0,30 % de cambio de divisa) y la puedes corregir.</p>
       <form class="grid" id="opform">
         <div><label for="f-date">Fecha</label><input type="date" id="f-date" required></div>
@@ -409,7 +409,7 @@ function alerts(){
     if(ch>=R.fx)out.push({l:'bad',tag:'Divisa',t:`El euro ha subido un ${num(ch,1)} % frente al dólar desde tus compras`,d:'Tus acciones de EE. UU. pierden más o menos eso en euros aunque no se muevan en dólares.'});
     else if(ch<=-R.fx)out.push({l:'good',tag:'Divisa',t:`El dólar se ha revalorizado un ${num(-ch,1)} % desde tus compras`,d:'Eso suma a tus acciones de EE. UU. medido en euros.'});}
   S.plan.filter(p=>!p.done).forEach(p=>{const n=dayDiff(p.date),nm=S.assets[p.a]?.name.split(' ')[0]||p.a;
-    if(n<0)out.push({l:'bad',tag:'Tramo',t:`Tramo pendiente desde ${enDias(n)}: ${nm}, ${eur(p.eur,0)}`,d:p.a==='IWDW'?'Si MyInvestor ya lo ha ejecutado, pulsa «Registrar» en Próximos tramos con las participaciones y el valor liquidativo reales.':'¿Ya lo has comprado? Regístralo en Próximos tramos.'});
+    if(n<0)out.push({l:'bad',tag:'Tramo',t:`Tramo pendiente desde ${enDias(n)}: ${nm}, ${eur(p.eur,0)}`,d:p.a==='IWDW'?'Si MyInvestor ya lo ha ejecutado, pásale a Claude las participaciones y el valor liquidativo reales.':'¿Ya lo has comprado? Díselo a Claude con el precio y los títulos.'});
     else if(n<=R.soon)out.push({l:'info',tag:'Tramo',t:`${nm}: tramo de ${eur(p.eur,0)} ${enDias(n)}`,d:p.txt});});
   (S.events||[]).forEach(e=>{const n=dayDiff(e.date);if(n>=-1&&n<=R.soon)out.push({l:'info',tag:'Fecha',t:`${e.txt} ${enDias(n)}`,d:e.d})});
   return out;
@@ -428,7 +428,7 @@ function renderOps(){
     return `<tr><td>${esc(new Date(o.date+'T12:00').toLocaleDateString('es-ES'))}</td><td>${esc(A.name)}</td><td>${o.side==='buy'?'Compra':'Venta'}</td><td>${num(o.qty,o.qty%1?2:0)}</td><td>${num(o.px,3)} ${A.cur==='USD'?'$':'€'}</td><td>${A.cur==='USD'?num(fx,4):'—'}</td><td>${num(+o.fee||0)}</td><td>${eur(t)}</td><td><button class="btn ghost mini" data-del="${esc(o.id)}" aria-label="Borrar operación">Borrar</button></td></tr>`}).join('');
 }
 function renderPlan(){
-  $('plan').innerHTML=S.plan.map(p=>`<div><span><b>${esc(new Date(p.date+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'short'}))}</b> · ${esc(p.txt)} · ${eur(p.eur,0)}</span>${p.done?'<span class="pos">Hecho</span>':`<button class="btn ghost mini" data-plan="${esc(p.id)}">Registrar</button>`}</div>`).join('')||'<p class="lead">Sin tramos pendientes.</p>';
+  $('plan').innerHTML=S.plan.map(p=>`<div><span><b>${esc(new Date(p.date+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'short'}))}</b> · ${esc(p.txt)} · ${eur(p.eur,0)}</span>${p.done?'<span class="pos">Hecho</span>':`<span class="status">${esc(enDias(dayDiff(p.date)))}</span>`}</div>`).join('')||'<p class="lead">Sin tramos pendientes.</p>';
 }
 function renderSliders(){if(!$('sliders'))return;
   $('sliders').innerHTML=Object.keys(S.assets).map(a=>`<div class="sl"><label for="sim-${esc(a)}" style="margin:0">${esc(S.assets[a].name.split(' ')[0])}</label><input type="range" min="-50" max="100" step="1" value="${sim[a]||0}" id="sim-${esc(a)}" data-a="${esc(a)}"><span id="simt-${esc(a)}">${sgn(sim[a]||0,n=>n+' %')}</span></div>`).join('')+`<div class="sl"><label for="sim-EURUSD" style="margin:0">Dólar</label><input type="range" min="-20" max="20" step="1" value="${sim.EURUSD||0}" id="sim-EURUSD" data-a="EURUSD"><span id="simt-EURUSD">${sgn(sim.EURUSD||0,n=>n+' %')}</span></div>`;
