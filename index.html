@@ -75,6 +75,7 @@ main{max-width:1120px;margin:0 auto;padding:18px 16px 40px;display:grid;grid-tem
 .ps .px b{color:var(--ink);font-weight:600}
 .bar{flex:1;max-width:120px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--ink);border-radius:3px}
+.ps .xh{grid-column:2/4;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;color:var(--mute);margin-top:2px;white-space:nowrap}.ps .xh b{color:var(--ink);font-weight:600}.ps .xh .cl{display:inline-flex;align-items:center;gap:6px}.ps .xh .cl::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--dusk)}
 .ps.pend{opacity:.7}.ps.pend .logo{background:transparent!important;border:2px dashed var(--mute);color:var(--mute)}
 .pos{color:var(--pos)}.neg{color:var(--neg)}
 .tag{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:600}
@@ -370,6 +371,17 @@ function renderPrices(){
 }
 const LOGO={NFLX:['#e50914','N'],NVDA:['#76b900','NV'],IWDW:['#2b4a8b','W'],TSM:['#3d4250','TS']};
 const logo=a=>{const L=LOGO[a];if(L)return L;let x=0;for(const c of a)x=(x*31+c.charCodeAt(0))%360;return[`hsl(${x} 45% 42%)`,a.slice(0,2)]};
+/* Mercado de EE. UU.: abierto de 9:30 a 16:00 (Nueva York), de lunes a viernes. Si Yahoo dice que la sesión de hoy ya terminó (festivo), cuenta como cerrado. */
+function usOpen(a){
+  const now=new Date(),ny=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',hour:'numeric',minute:'numeric',hourCycle:'h23'}).formatToParts(now).reduce((o,p)=>(o[p.type]=p.value,o),{});
+  const m=+ny.hour*60+ +ny.minute;if(['Sat','Sun'].includes(ny.weekday)||m<570||m>=960)return false;
+  const r=S.rg?.[a];if(r&&S.qtime&&now/1000>r[1]&&S.qtime/1000>r[1]&&now-S.qtime<6*3600e3&&S.qtime>now-(m-570)*60e3+10*60e3)return false;
+  return true}
+function extLine(a){
+  const A=S.assets[a];if(A?.cur!=='USD')return '';if(usOpen(a))return '';
+  const x=S.ext?.[a],p=S.prices[a],fresh=x&&Date.now()/1000-x.t<4*86400;
+  const ch=fresh&&p>0?(x.p/p-1)*100:NaN;
+  return `<div class="xh"><span class="cl">${fresh?'Cerrado':'Mercado cerrado'}</span>${fresh?`<span>${x.s==='pre'?'Preapertura':'Tras el cierre'} <b>${esc(pxf(a,x.p))}</b>${isFinite(ch)?` <span class="tag ${cls(ch)}">${sgn(ch,n=>num(n,1)+' %')}</span>`:''}</span>`:''}</div>`}
 const pxf=(a,v)=>num(v,S.assets[a]?.cur==='EUR'?3:2)+(S.assets[a]?.cur==='USD'?' $':' €');
 function renderAll(){
   const P=positions(S),tot=value(S),inv=invested(S);
@@ -391,7 +403,7 @@ function renderAll(){
   $('pcount').textContent=held.length?held.length+(held.length===1?' activo':' activos'):'';
   $('poslist').innerHTML=held.map(a=>{
     const A=S.assets[a],p=P[a],fx=fxOf(S,a),v=p.qty*S.prices[a]/fx,g=v-p.cost,gp=g/p.cost*100,[col,ini]=logo(a),pc=S.prev?.[a],dch=pc>0?(S.prices[a]/pc-1)*100:NaN;
-    return `<div class="ps"><div class="logo" style="background:${col}">${esc(ini)}</div><div class="n">${esc(A.name)}</div><div class="v">${eur(v)}</div><div class="d">${num(p.qty,p.qty%1?2:0)} ${a==='IWDW'||A.cur==='EUR'&&p.qty%1?'part.':'títulos'} · medio ${esc(pxf(a,p.costL/p.qty))}</div><div class="g ${cls(g)}">${sgn(g,eur)} · ${sgn(gp,n=>num(n,1)+' %')}</div><div class="px"><span><b>${esc(pxf(a,S.prices[a]))}</b>${isFinite(dch)?` <span class="tag ${cls(dch)}">${sgn(dch,n=>num(n,1)+' %')} hoy</span>`:''}</span><span style="display:flex;align-items:center;gap:8px"><span class="bar"><i style="width:${tot?(v/tot*100).toFixed(1):0}%"></i></span>${tot?num(v/tot*100,0)+' %':''}</span></div></div>`}).join('')+
+    return `<div class="ps"><div class="logo" style="background:${col}">${esc(ini)}</div><div class="n">${esc(A.name)}</div><div class="v">${eur(v)}</div><div class="d">${num(p.qty,p.qty%1?2:0)} ${a==='IWDW'||A.cur==='EUR'&&p.qty%1?'part.':'títulos'} · medio ${esc(pxf(a,p.costL/p.qty))}</div><div class="g ${cls(g)}">${sgn(g,eur)} · ${sgn(gp,n=>num(n,1)+' %')}</div><div class="px"><span><b>${esc(pxf(a,S.prices[a]))}</b>${isFinite(dch)?` <span class="tag ${cls(dch)}">${sgn(dch,n=>num(n,1)+' %')} hoy</span>`:''}</span><span style="display:flex;align-items:center;gap:8px"><span class="bar"><i style="width:${tot?(v/tot*100).toFixed(1):0}%"></i></span>${tot?num(v/tot*100,0)+' %':''}</span></div>${extLine(a)}</div>`}).join('')+
     pend.map(p=>{const A=S.assets[p.a]||{name:p.a},[,ini]=logo(p.a);return `<div class="ps pend"><div class="logo">${esc(ini)}</div><div class="n">${esc(A.name)}</div><div class="v">${eur(p.eur,0)}</div><div class="d">Pendiente · ${esc(enDias(dayDiff(p.date)))}</div><div class="g"></div></div>`}).join('')||'<p class="status" style="margin:0">Sin posiciones todavía.</p>';
   $('ptable').tBodies[0].innerHTML=held.map(a=>{const A=S.assets[a],p=P[a],fx=fxOf(S,a),v=p.qty*S.prices[a]/fx,g=v-p.cost,fxe=A.cur==='USD'?v-p.qty*S.prices[a]*(p.costFx/p.costL):0;
     return `<tr><td>${esc(A.name.split(' ')[0])}</td><td>${num(p.qty,p.qty%1?2:0)}</td><td>${esc(pxf(a,p.costL/p.qty))}</td><td>${eur(p.cost)}</td><td>${eur(v)}</td><td class="${cls(g)}">${sgn(g,eur)}</td><td class="${cls(fxe)}">${A.cur==='USD'?sgn(fxe,eur):'—'}</td></tr>`}).join('');
@@ -495,16 +507,16 @@ async function refresh(auto){
   try{await doRefresh(auto)}finally{$('refresh').classList.remove('spin')}
 }
 async function doRefresh(auto){
-  const got={},pc={};let src='',ptime=null;
+  const got={},pc={},xh={},rg={};let src='',ptime=null;
   try{
     const syms=Object.entries(S.assets).map(([k,a])=>k+':'+(a.yahoo||k)).join(',');
     const j=await getJSON('api/quotes?s='+encodeURIComponent(syms+',EURUSD:EURUSD=X'));
-    for(const k in j)if(k!=='_pc'&&+j[k]>0)got[k]=+j[k];for(const k in (j._pc||{}))if(+j._pc[k]>0)pc[k]=+j._pc[k];src='Yahoo Finance';
+    for(const k in j)if(k[0]!=='_'&&+j[k]>0)got[k]=+j[k];for(const k in (j._pc||{}))if(+j._pc[k]>0)pc[k]=+j._pc[k];Object.assign(xh,j._x||{});Object.assign(rg,j._rg||{});src='Yahoo Finance';
   }catch(e){}
   if(!Object.keys(got).length){
     try{
       const j=await getJSON('precios.json?'+Date.now());
-      for(const [k,a] of Object.entries(S.assets)){const s=a.yahoo||k,v=j.p?.[s];if(+v>0)got[k]=+v;if(+j.pc?.[s]>0)pc[k]=+j.pc[s]}
+      for(const [k,a] of Object.entries(S.assets)){const s=a.yahoo||k,v=j.p?.[s];if(+v>0)got[k]=+v;if(+j.pc?.[s]>0)pc[k]=+j.pc[s];if(j.x?.[s])xh[k]=j.x[s];if(j.rg?.[s])rg[k]=j.rg[s]}
       if(+j.p?.['EURUSD=X']>0)got.EURUSD=+j.p['EURUSD=X'];
       if(Object.keys(got).length){src='GitHub';ptime=j.t}
     }catch(e){}
@@ -518,7 +530,7 @@ async function doRefresh(auto){
     if(Object.keys(got).length)src='Finnhub + BCE';
   }
   if(!Object.keys(got).length){$('pstatus').textContent=auto?'Precios guardados. Para traerlos solos, abre con el lanzador de Python o añade una clave de Finnhub.':'No he podido traer precios aquí. Escríbelos a mano arriba.';return}
-  Object.assign(S.prices,got);S.prev={...(S.prev||{}),...pc};S.ptime=ptime&&Date.parse(ptime)>Date.parse(S.ptime)?ptime:new Date().toISOString();snapshot();renderPrices();commit();
+  Object.assign(S.prices,got);S.prev={...(S.prev||{}),...pc};S.ext=xh;S.rg={...(S.rg||{}),...rg};S.qtime=Date.now();S.ptime=ptime&&Date.parse(ptime)>Date.parse(S.ptime)?ptime:new Date().toISOString();snapshot();renderPrices();commit();
   $('pstatus').textContent='Actualizado: '+Object.keys(got).length+' precios de '+src+'.';
 }
 
