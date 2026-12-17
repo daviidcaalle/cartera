@@ -1,0 +1,5 @@
+# Un símbolo de Yahoo Finance por línea. GitHub consulta estos precios cada 20 min.
+NFLX
+NVDA
+0P0001XF40.F
+EURUSD=X

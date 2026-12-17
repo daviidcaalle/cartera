@@ -1,0 +1,24 @@
+name: precios
+on:
+  schedule:
+    - cron: "*/20 14-21 * * 1-5"   # mercado de EE. UU. (hora UTC)
+    - cron: "15 7 * * *"           # valor liquidativo del fondo, cada mañana
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: precios
+  cancel-in-progress: false
+jobs:
+  precios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/precios.py
+      - name: Guardar si han cambiado
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add precios.json
+          git diff --cached --quiet || (git commit -m "precios $(date -u +%H:%M)" && git push)
