@@ -142,7 +142,7 @@ footer{max-width:1120px;margin:0 auto;padding:0 20px calc(30px + env(safe-area-i
 
 @media(max-width:860px){.hero .in,main{grid-template-columns:minmax(0,1fr)}.chart{height:150px}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7.5em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute)}.stack td:empty{display:none}}
-@media(max-width:480px){.acc>summary span{display:none}}
+@media(max-width:480px){.acc>summary span{display:none}.acc>summary::after{margin-inline-start:auto}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
