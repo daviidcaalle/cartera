@@ -101,6 +101,13 @@ main{max-width:1120px;margin:0 auto;padding:18px 16px 40px;display:grid;grid-tem
 .nw.op .m{color:light-dark(#b23a5a,var(--rose))}
 .nw a{font-size:13px;font-weight:600}
 
+/* aprende */
+.learn h3{font-size:18px;line-height:1.25;margin-bottom:4px}
+.learn .src{font-size:13px;color:var(--mute);margin-bottom:10px}
+.learn p{margin:0 0 10px;font-size:15px;line-height:1.55}
+.learn .key{margin-top:4px;padding:12px 14px;border-radius:14px;background:var(--op);border-inline-start:3px solid var(--rose);font-size:15px;font-weight:600;line-height:1.45}
+.learn .key small{display:block;font-size:12px;font-weight:600;color:var(--mute);margin-bottom:2px}
+
 /* más */
 .more{grid-column:1/-1}
 .more>h2{margin:10px 4px 10px}
@@ -139,7 +146,8 @@ footer{max-width:1120px;margin:0 auto;padding:0 20px calc(30px + env(safe-area-i
 .dlg.on{display:flex}.dlg>div{background:var(--card);border-radius:var(--r);padding:20px;max-width:420px;width:100%}
 .empty{grid-column:1/-1}
 
-@media(max-width:860px){.hero .in,main{grid-template-columns:minmax(0,1fr)}.chart{height:150px}}
+@media(max-width:860px){.hero .in,main{grid-template-columns:minmax(0,1fr)}.chart{height:150px}
+  .col{display:contents}#avisos{order:2}#noticias{order:3}#aprende{order:4}.more{order:5}.col>.card:first-child{order:1}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:2px 0;padding-inline-start:7.5em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--mute)}.stack td:empty{display:none}}
 @media(max-width:480px){.acc>summary span{display:none}.acc>summary::after{margin-inline-start:auto}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -177,6 +185,10 @@ footer{max-width:1120px;margin:0 auto;padding:0 20px calc(30px + env(safe-area-i
     <section class="card">
       <header><h2>Posiciones</h2><span id="pcount"></span></header>
       <div class="pos-list" id="poslist"></div>
+    </section>
+    <section class="card learn" id="aprende" hidden>
+      <header><h2>Aprende</h2><span id="lwhen"></span></header>
+      <div id="lesson"></div>
     </section>
   </div>
 
@@ -595,6 +607,16 @@ async function loadNews(){
   }catch(e){}
 }
 
+/* aprende: leccion.json junto a la página (una lección nueva cada semana) */
+async function loadLesson(){
+  try{
+    const j=await getJSON('leccion.json?'+Date.now());if(!j||!j.titulo)return;
+    $('lwhen').textContent=j.semana?'Semana '+j.semana:(j.t?new Date(j.t).toLocaleDateString('es-ES',{day:'numeric',month:'short'}):'');
+    $('lesson').innerHTML=`<h3>${esc(j.titulo)}</h3>${j.libro?`<div class="src">${esc(j.libro)}</div>`:''}${String(j.texto||'').split(/\n\s*\n/).filter(Boolean).map(t=>`<p>${esc(t)}</p>`).join('')}${j.idea_clave?`<div class="key"><small>Idea clave</small>${esc(j.idea_clave)}</div>`:''}`;
+    $('aprende').hidden=false;
+  }catch(e){}
+}
+
 /* arranque */
 if(/github\.io|pages\.dev$/.test(location.hostname))$('plead').textContent='Se actualizan solos al abrir la app (GitHub los renueva cada 20 minutos con la bolsa abierta). Cambia cualquiera para simular.';
 S=load();
@@ -602,7 +624,7 @@ try{key=localStorage.getItem(KEY+'.fh')||''}catch(e){}
 renderRules();renderPrices();renderSliders();renderAll();resetForm();
 const ro=new ResizeObserver(draw);ro.observe($('chart'));
 importHash().then(syncFile).finally(()=>refresh(true));
-loadNews();
+loadNews();loadLesson();
 addEventListener('hashchange',()=>importHash());
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-Date.parse(S.ptime)>5*60e3)refresh(true)});
 }
