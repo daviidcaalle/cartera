@@ -167,7 +167,6 @@ footer{max-width:1120px;margin:0 auto;padding:0 20px calc(30px + env(safe-area-i
     <div class="lbl">Valor total</div>
     <div class="total num" id="total">—</div>
     <div class="chips">
-      <span class="chip" id="today"><small>Hoy</small><span>—</span></span>
       <span class="chip" id="pl"><small>Total</small><span>—</span></span>
     </div>
     <div class="inv" id="inv"></div>
@@ -380,7 +379,6 @@ function renderAll(){
   $('total').textContent=eur(tot);
   const chip=(id,v,pct)=>{const e=$(id);e.className='chip '+cls(v);e.lastElementChild.textContent=sgn(v,eur)+(isFinite(pct)?' · '+sgn(pct,n=>num(n)+' %'):'')};
   chip('pl',pl,inv?pl/inv*100:NaN);
-  $('today').hidden=!dayBase;if(dayBase)chip('today',day,day/dayBase*100);
   $('inv').textContent=inv?'Invertido '+eur(inv,0):'';
   const pt=new Date(S.ptime),same=pt.toDateString()===new Date().toDateString();
   $('stamp').textContent=same?'Act. '+pt.toLocaleTimeString('es-ES',{timeStyle:'short'}):pt.toLocaleDateString('es-ES',{day:'numeric',month:'short'})+', '+pt.toLocaleTimeString('es-ES',{timeStyle:'short'});
