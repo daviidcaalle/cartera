@@ -1,21 +1,45 @@
 {
-  "t": "2026-12-17T21:40:00Z",
+  "t": "2026-12-18T07:30:00Z",
   "items": [
     {
       "fecha": "2026-12-17",
       "tema": "Nvidia",
-      "titulo": "Nvidia rebota cerca de un 12 % por las conversaciones con Anthropic",
-      "resumen": "Según Bloomberg, Anthropic negocia financiar unos 17.000 M$ para comprar chips de Nvidia a través del programa de financiación de 500.000 M$ que Nvidia montó con grandes inversores. Aún no hay acuerdo firmado. La acción subió en torno a un 11-12 % desde mínimos de mayo de 2025, aunque sigue un 43 % por debajo de su máximo de octubre. En el Senado, el secretario de Comercio Lutnick fue interrogado por el contrabando de chips de Nvidia a China.",
-      "impacto": "Criterio Lynch: la historia (demanda de IA) sigue viva y los pedidos llegan, pero cada vez más con deuda y garantías de la propia Nvidia (hasta 9.500 M$ a octubre). Vigila si la financiación se vuelve la norma y el frente de la exportación a China. No cambia tu plan; no aumentes peso en Nvidia por el rebote.",
-      "url": "https://www.fool.com/investing/2026/12/17/nvidia-stock-is-still-down-43-from-its-high-but-analysts-see-60-upside-should-a-usd17-billion-financing-deal-worry-investors/"
+      "titulo": "Micron confirma la demanda de IA, pero el mercado ya no se conforma",
+      "resumen": "Micron, que vende la memoria de alto rendimiento (HBM) que usan los chips de Nvidia, cuadruplicó ingresos (63.600 M$), superó previsiones y dice tener vendida toda su HBM de 2027. Aun así cayó en torno a un 4 % tras el cierre: su CEO avisó de que los controles a la exportación, las normas sobre centros de datos y la financiación pesan en la demanda. El mismo día Nvidia cerró con una subida cercana al 12 % por las conversaciones con Anthropic.",
+      "impacto": "Lynch: la historia de la IA sigue intacta (los pedidos existen hasta 2028). Kostolany y Marks: cuando buenas noticias no suben la acción, las expectativas ya eran muy altas; el sentimiento oscila mucho. Para ti: Nvidia ya pesa mucho, así que el rebote no es motivo para añadir más.",
+      "url": "https://stockanalysis.com/news/mu-q1-fy2027-earnings-beat/"
     },
     {
-      "fecha": "2026-12-14",
+      "fecha": "2026-12-17",
       "tema": "Netflix",
-      "titulo": "Jefferies baja el objetivo de Netflix a 80 $ por el gasto en el Mundial",
-      "resumen": "Jefferies recorta su precio objetivo de 85 $ a 80 $ pero mantiene la recomendación de compra. Preocupa el coste de los derechos en EE. UU. de los Mundiales de 2030 y 2034 (unos 3.500-4.000 M$ según varias fuentes), que presionaría margen y flujo de caja. La acción cayó en torno a un 4 % y cotiza cerca de mínimos de 52 semanas, con una caída de alrededor del 36 % en 2026.",
-      "impacto": "La prueba clave son los resultados del 21 de enero: guía de margen (el 32 % del plan), suscriptores, publicidad y gasto en contenido. Si el margen aguanta, el miedo sería una oportunidad; si la guía baja por el deporte, la historia cambia y toca revisar el segundo tramo.",
-      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/14/stock-market-today-dec-14-netflix-falls-on-analyst-price-target-cut-and-heavy-sports-rights-spending/"
+      "titulo": "Netflix cotiza a unas 16,7 veces beneficios, cerca de su mínimo de 5 años",
+      "resumen": "Tras caer en torno a un 36 % en 2026, Netflix cotiza a unas 16,7 veces los beneficios esperados, la mitad de su media de 5 años. El gestor Josh Brown ha comprado más y cree que puede ser «el Disney del año que viene», que rebotó tras un año de pesimismo. Para que eso pase, el mercado necesitaría en enero una guía de crecimiento de ingresos de en torno al 10,8 % y un margen operativo cercano al 33 %.",
+      "impacto": "Graham: a este precio hay más margen de seguridad que a 50 veces beneficios en 2025, pero el consenso de beneficios 2027 sigue bajando y las horas de visionado caen. El 21 de enero decide: margen igual o superior al 32 % del plan y crecimiento cercano al 10 % confirman la historia; por debajo, revisa el segundo tramo.",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/netflix-could-next-disney-per-135137584.html"
+    },
+    {
+      "fecha": "2026-12-17",
+      "tema": "Ormuz",
+      "titulo": "Al menos ocho petroleros atacados en un día; el Brent roza los 89 $",
+      "resumen": "Irán intensificó los ataques a petroleros en el Golfo y en el estrecho de Ormuz: al menos ocho buques alcanzados en un día, la cifra más alta desde que empezó la guerra en febrero. El estrecho sigue prácticamente cerrado (1 tránsito el 13 de diciembre frente a 85 diarios antes de la crisis) y el Brent subió más de un 3 %.",
+      "impacto": "Petróleo caro = más inflación = bancos centrales subiendo tipos, lo que castiga las acciones de crecimiento como las tuyas. Es el gran riesgo de fondo para el fondo MSCI World. Marks: el péndulo está del lado del miedo; no es momento de vender por pánico, sino de seguir los tramos del plan.",
+      "url": "https://straits.live/briefs/2026-12-17"
+    },
+    {
+      "fecha": "2026-12-17",
+      "tema": "Euro/dólar",
+      "titulo": "El BCE sube tipos al 2,75 % y el euro vuelve por encima de 1,07 $",
+      "resumen": "El BCE subió el tipo de depósito 0,25 puntos hasta el 2,75 % y elevó su previsión de inflación para 2027 del 2,5 % al 3,1 %, sin comprometerse a más subidas. La Fed ya subió el 9 de diciembre hasta el 4,00-4,25 % y apunta a más alzas en 2027, lo que mantiene fuerte el dólar.",
+      "impacto": "Tus acciones cotizan en dólares: si el euro se recupera, en euros valen algo menos aunque no se muevan en bolsa. Vigila la Fed del 27 de enero y la alarma de divisa del ±5 % de tu simulador.",
+      "url": "https://stockanalysis.com/news/ecb-raises-rates-december-2026/"
+    },
+    {
+      "fecha": "2026-12-17",
+      "tema": "Aranceles",
+      "titulo": "EE. UU. y China quieren prorrogar la tregua comercial que vence el 10 de enero",
+      "resumen": "El Ministerio de Comercio chino dijo que ambos países trabajarán para ampliar la tregua, después de que Trump asegurara que la prorrogará. Si cayera, los nuevos aranceles a productos chinos podrían pasar del 20 % al 40 % y volverían las restricciones a minerales críticos. La competencia en chips de IA sigue fuera del acuerdo y crece la presión en Washington para limitar el acceso de China a la tecnología de EE. UU.",
+      "impacto": "Para Nvidia, China es un riesgo político más que comercial ahora mismo. Una prórroga quitaría un susto a todo el mercado antes de enero; una ruptura sería el tipo de miedo que mueve a los inversores temblorosos (Kostolany).",
+      "url": "https://www.washingtontimes.com/news/2026/dec/11/fragile-us-china-trade-truce-looms-g20/"
     }
   ],
   "oportunidades": []
