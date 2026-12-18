@@ -42,5 +42,23 @@
       "url": "https://www.washingtontimes.com/news/2026/dec/11/fragile-us-china-trade-truce-looms-g20/"
     }
   ],
-  "oportunidades": []
+  "oportunidades": [],
+  "antiguas": [
+    {
+      "fecha": "2026-12-17",
+      "tema": "Nvidia",
+      "titulo": "Nvidia rebota cerca de un 12 % por las conversaciones con Anthropic",
+      "resumen": "Según Bloomberg, Anthropic negocia financiar unos 17.000 M$ para comprar chips de Nvidia a través del programa de financiación de 500.000 M$ que Nvidia montó con grandes inversores. Aún no hay acuerdo firmado. La acción subió en torno a un 11-12 % desde mínimos de mayo de 2025, aunque sigue un 43 % por debajo de su máximo de octubre. En el Senado, el secretario de Comercio Lutnick fue interrogado por el contrabando de chips de Nvidia a China.",
+      "impacto": "Criterio Lynch: la historia (demanda de IA) sigue viva y los pedidos llegan, pero cada vez más con deuda y garantías de la propia Nvidia (hasta 9.500 M$ a octubre). Vigila si la financiación se vuelve la norma y el frente de la exportación a China. No cambia tu plan; no aumentes peso en Nvidia por el rebote.",
+      "url": "https://www.fool.com/investing/2026/12/17/nvidia-stock-is-still-down-43-from-its-high-but-analysts-see-60-upside-should-a-usd17-billion-financing-deal-worry-investors/"
+    },
+    {
+      "fecha": "2026-12-14",
+      "tema": "Netflix",
+      "titulo": "Jefferies baja el objetivo de Netflix a 80 $ por el gasto en el Mundial",
+      "resumen": "Jefferies recorta su precio objetivo de 85 $ a 80 $ pero mantiene la recomendación de compra. Preocupa el coste de los derechos en EE. UU. de los Mundiales de 2030 y 2034 (unos 3.500-4.000 M$ según varias fuentes), que presionaría margen y flujo de caja. La acción cayó en torno a un 4 % y cotiza cerca de mínimos de 52 semanas, con una caída de alrededor del 36 % en 2026.",
+      "impacto": "La prueba clave son los resultados del 21 de enero: guía de margen (el 32 % del plan), suscriptores, publicidad y gasto en contenido. Si el margen aguanta, el miedo sería una oportunidad; si la guía baja por el deporte, la historia cambia y toca revisar el segundo tramo.",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/14/stock-market-today-dec-14-netflix-falls-on-analyst-price-target-cut-and-heavy-sports-rights-spending/"
+    }
+  ]
 }
