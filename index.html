@@ -379,9 +379,9 @@ function usOpen(a){
   return true}
 function extLine(a){
   const A=S.assets[a];if(A?.cur!=='USD')return '';if(usOpen(a))return '';
-  const x=S.ext?.[a],p=S.prices[a],fresh=x&&Date.now()/1000-x.t<4*86400;
+  const x=S.ext?.[a],p=S.prices[a],fresh=x&&x.s==='post'&&Date.now()/1000-x.t<4*86400;
   const ch=fresh&&p>0?(x.p/p-1)*100:NaN;
-  return `<div class="xh"><span class="cl">${fresh?'Cerrado':'Mercado cerrado'}</span>${fresh?`<span>${x.s==='pre'?'Preapertura':'Tras el cierre'} <b>${esc(pxf(a,x.p))}</b>${isFinite(ch)?` <span class="tag ${cls(ch)}">${sgn(ch,n=>num(n,1)+' %')}</span>`:''}</span>`:''}</div>`}
+  return `<div class="xh"><span class="cl">${fresh?'Cerrado':'Mercado cerrado'}</span>${fresh?`<span>Tras el cierre <b>${esc(pxf(a,x.p))}</b>${isFinite(ch)?` <span class="tag ${cls(ch)}">${sgn(ch,n=>num(n,1)+' %')}</span>`:''}</span>`:''}</div>`}
 const pxf=(a,v)=>num(v,S.assets[a]?.cur==='EUR'?3:2)+(S.assets[a]?.cur==='USD'?' $':' €');
 function renderAll(){
   const P=positions(S),tot=value(S),inv=invested(S);

@@ -2,7 +2,7 @@ name: precios
 on:
   schedule:
     - cron: "*/20 13-21 * * 1-5"         # mercado de EE. UU. (hora UTC)
-    - cron: "*/30 8-12,22-23 * * 1-5"    # antes de la apertura y tras el cierre
+    - cron: "*/30 22-23 * * 1-5"         # tras el cierre
     - cron: "*/30 0 * * 2-6"             # final del post mercado
     - cron: "15 7 * * *"           # valor liquidativo del fondo, cada mañana
   workflow_dispatch:
