@@ -324,7 +324,7 @@ function fix(o){
   if(i>=0){o.ops.splice(i,1);if(SEED.plan[0]&&!o.plan.some(p=>p.id==='p0'))o.plan.unshift(clone(SEED.plan[0]));if(o.hist.length<=1)o.hist=[{t:SEED.ptime,v:value(o),c:invested(o)}]}
   
   if(!o.events.some(e=>e.id==='e4'))o.events.push(clone(SEED.events.find(e=>e.id==='e4')));
-  if(!o.rules.groups)o.rules.groups=[{n:'Nvidia + TSMC (apuesta IA)',a:['NVDA','TSM'],max:o.rules.maxW?.NVDA??60}];
+  if(!o.rules.groups){o.rules.groups=[{n:'Nvidia + TSMC (apuesta IA)',a:['NVDA','TSM'],max:o.rules.maxW?.NVDA??60}];if(o.rules.maxW)delete o.rules.maxW.NVDA}
   return o;
 }
 let server=false,pushT=0;
@@ -502,6 +502,8 @@ function commit(){save();renderAll()}
 
 /* precios automáticos */
 async function getJSON(u,ms=6000){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{signal:c.signal});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}}
+/* precios, noticias y lección: primero junto a la página (móvil); si no están (PC), de la web de GitHub */
+async function getRepo(n){const q=n+'?'+Date.now();try{return await getJSON(q)}catch(e){if(location.href.startsWith(MOBILE_URL))throw e;return await getJSON(MOBILE_URL+q,8000)}}
 async function refresh(auto){
   $('pstatus').textContent='Buscando precios…';$('refresh').classList.add('spin');
   try{await doRefresh(auto)}finally{$('refresh').classList.remove('spin')}
@@ -515,7 +517,7 @@ async function doRefresh(auto){
   }catch(e){}
   if(!Object.keys(got).length){
     try{
-      const j=await getJSON('precios.json?'+Date.now());
+      const j=await getRepo('precios.json');
       for(const [k,a] of Object.entries(S.assets)){const s=a.yahoo||k,v=j.p?.[s];if(+v>0)got[k]=+v;if(+j.pc?.[s]>0)pc[k]=+j.pc[s];if(j.x?.[s])xh[k]=j.x[s];if(j.rg?.[s])rg[k]=j.rg[s]}
       if(+j.p?.['EURUSD=X']>0)got.EURUSD=+j.p['EURUSD=X'];
       if(Object.keys(got).length){src='GitHub';ptime=j.t}
@@ -620,7 +622,7 @@ async function importHash(){
 /* noticias: noticias.json junto a la página (lo escribe Claude lunes, miércoles y viernes) */
 async function loadNews(){
   try{
-    const j=await getJSON('noticias.json?'+Date.now());const items=[...(j.oportunidades||[]).map(x=>({...x,op:1})),...(j.items||[])];if(!items.length)return;
+    const j=await getRepo('noticias.json');const items=[...(j.oportunidades||[]).map(x=>({...x,op:1})),...(j.items||[])];if(!items.length)return;
     $('nwhen').textContent=new Date(j.t).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'});
     $('news').innerHTML=items.map(x=>`<article class="nw${x.op?' op':''}"><span class="m">${esc(x.op?'Oportunidad':(x.tema||''))}${x.fecha?' · '+esc(new Date(x.fecha+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'short'})):''}</span><b>${esc(x.titulo||'')}</b><p>${esc(x.resumen||'')}</p>${x.impacto?`<p class="imp">${esc(x.impacto)}</p>`:''}${/^https:\/\//.test(x.url||'')?`<a href="${esc(x.url)}" target="_blank" rel="noopener">Leer fuente</a>`:''}</article>`).join('');
     $('noticias').hidden=false;
@@ -630,7 +632,7 @@ async function loadNews(){
 /* aprende: leccion.json junto a la página (una lección nueva cada semana) */
 async function loadLesson(){
   try{
-    const j=await getJSON('leccion.json?'+Date.now());if(!j||!j.titulo)return;
+    const j=await getRepo('leccion.json');if(!j||!j.titulo)return;
     $('lwhen').textContent=j.semana?'Semana '+j.semana:(j.t?new Date(j.t).toLocaleDateString('es-ES',{day:'numeric',month:'short'}):'');
     $('lesson').innerHTML=`<h3>${esc(j.titulo)}</h3>${j.libro?`<div class="src">${esc(j.libro)}</div>`:''}${String(j.texto||'').split(/\n\s*\n/).filter(Boolean).map(t=>`<p>${esc(t)}</p>`).join('')}${j.idea_clave?`<div class="key"><small>Idea clave</small>${esc(j.idea_clave)}</div>`:''}`;
     $('aprende').hidden=false;
