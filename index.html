@@ -101,6 +101,18 @@ main{max-width:1120px;margin:0 auto;padding:18px 16px 40px;display:grid;grid-tem
 .nw.op{background:var(--op);border:0;border-radius:14px;padding:12px 14px;border-inline-start:3px solid var(--rose)}
 .nw.op .m{color:var(--rose)}
 .nw a{font-size:13px;font-weight:600}
+.oldn{margin-top:14px;border-top:1px solid var(--line);padding-top:4px}
+.oldn>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:10px 0;font-weight:600;font-size:15px}
+.oldn>summary::-webkit-details-marker,.on>summary::-webkit-details-marker{display:none}
+.oldn>summary span{color:var(--mute);font-weight:500;font-size:13px}
+.oldn>summary::after{content:'';margin-inline-start:auto;width:8px;height:8px;border:solid var(--mute);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+.oldn[open]>summary::after{transform:rotate(-135deg)}
+.on{border-top:1px solid var(--line);padding:10px 0}
+.on>summary{list-style:none;cursor:pointer;display:grid;gap:2px}
+.on>summary .m{font-size:12px;color:var(--mute);font-weight:600}
+.on>summary b{font-size:14px;line-height:1.35;font-weight:600}
+.on>div{display:grid;gap:4px;margin-top:6px}
+.on p{margin:0;font-size:13.5px;color:var(--mute)}.on .imp{color:var(--ink)}.on a{font-size:13px;font-weight:600}
 
 /* aprende */
 .learn h3{font-size:18px;line-height:1.25;margin-bottom:4px}
@@ -200,6 +212,7 @@ footer{max-width:1120px;margin:0 auto;padding:0 20px calc(30px + env(safe-area-i
     <section class="card" id="noticias" hidden>
       <header><h2>Noticias</h2><span id="nwhen"></span></header>
       <div class="news" id="news"></div>
+      <details class="oldn" id="oldnews" hidden><summary>Noticias antiguas <span id="oldn"></span></summary><div id="oldlist"></div></details>
     </section>
   </div>
 
@@ -622,11 +635,22 @@ async function importHash(){
 /* noticias: noticias.json junto a la página (lo escribe Claude lunes, miércoles y viernes) */
 async function loadNews(){
   try{
-    const j=await getRepo('noticias.json');const items=[...(j.oportunidades||[]).map(x=>({...x,op:1})),...(j.items||[])];if(!items.length)return;
+    const j=await getRepo('noticias.json');const items=[...(j.oportunidades||[]).map(x=>({...x,op:1})),...(j.items||[])];if(!items.length&&!(j.antiguas||[]).length)return;
     $('nwhen').textContent=new Date(j.t).toLocaleDateString('es-ES',{weekday:'short',day:'numeric',month:'short'});
     $('news').innerHTML=items.map(x=>`<article class="nw${x.op?' op':''}"><span class="m">${esc(x.op?'Oportunidad':(x.tema||''))}${x.fecha?' · '+esc(new Date(x.fecha+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'short'})):''}</span><b>${esc(x.titulo||'')}</b><p>${esc(x.resumen||'')}</p>${x.impacto?`<p class="imp">${esc(x.impacto)}</p>`:''}${/^https:\/\//.test(x.url||'')?`<a href="${esc(x.url)}" target="_blank" rel="noopener">Leer fuente</a>`:''}</article>`).join('');
     $('noticias').hidden=false;
+    loadOldNews(j,items);
   }catch(e){}
+}
+/* noticias antiguas: campo «antiguas» de noticias.json (las mueve allí Claude en cada actualización) */
+function loadOldNews(j,cur){
+  const k=x=>(x.titulo||'').trim().toLowerCase(),got=new Set(cur.map(k)),out=[];
+  for(const x of (j.antiguas||[])){const kk=k(x);if(!kk||got.has(kk))continue;got.add(kk);out.push(x.tema==='Oportunidad'?{...x,op:1}:x)}
+  const d=x=>x.fecha||'';
+  $('oldnews').hidden=!out.length;if(!out.length)return;
+  $('oldn').textContent=out.length;
+  $('oldlist').innerHTML=out.map(x=>`<details class="on"><summary><span class="m">${esc(x.op?'Oportunidad':(x.tema||''))}${d(x)?' · '+esc(new Date(d(x)+'T12:00').toLocaleDateString('es-ES',{day:'numeric',month:'short'})):''}</span><b>${esc(x.titulo||'')}</b></summary><div>${x.resumen?`<p>${esc(x.resumen)}</p>`:''}${x.impacto?`<p class="imp">${esc(x.impacto)}</p>`:''}${/^https:\/\//.test(x.url||'')?`<a href="${esc(x.url)}" target="_blank" rel="noopener">Leer fuente</a>`:''}</div></details>`).join('');
+  $('oldnews').hidden=false;
 }
 
 /* aprende: leccion.json junto a la página (una lección nueva cada semana) */
