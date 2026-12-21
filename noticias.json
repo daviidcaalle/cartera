@@ -1,6 +1,49 @@
 {
-  "t": "2026-12-18T07:30:00Z",
+  "t": "2026-12-21T07:40:00Z",
   "items": [
+    {
+      "fecha": "2026-12-20",
+      "tema": "Nvidia",
+      "titulo": "El Senado aprueba por unanimidad endurecer la exportación de chips de IA a China",
+      "resumen": "El Senado de EE. UU. aprobó tres leyes de control de exportaciones: los chips exportados deberán llevar verificación de ubicación, se restringe más la venta de chips avanzados a China y se coordina con aliados el bloqueo de maquinaria de semiconductores. La Cámara de Representantes puede votarlas hoy lunes. Llegan tras la investigación del Congreso por chips de Nvidia que acabaron en China pese a las restricciones, el caso que llevó al breve despido del CEO Jensen Huang en noviembre antes de que Trump intercediera para su vuelta.",
+      "impacto": "Lynch: el riesgo de Nvidia ahora no es la demanda, es político y de gobierno corporativo (la figura del CEO). Si las leyes se aprueban, China queda aún más lejos como mercado; ya estaba casi descontado, pero el ruido puede pesar en la acción. Vigila la votación y cualquier novedad sobre Huang.",
+      "url": "https://abcnews.com/Technology/wireStory/congress-rushes-tighten-ai-export-controls-aftermath-nvidia-139077299"
+    },
+    {
+      "fecha": "2026-12-18",
+      "tema": "Nvidia",
+      "titulo": "Nvidia rebota en torno a un 15 % en dos días y el Nasdaq sube un 5,5 % en la semana",
+      "resumen": "Nvidia cerró el viernes en 141,22 $ (+2,5 %), tras el salto del jueves por las conversaciones de financiación con Anthropic, aún sin confirmar. Sigue un 42 % por debajo de su máximo de 52 semanas. En la semana, el Nasdaq ganó un 5,5 % y el S&P 500 un 3,3 %. Hoy Anthropic entra en el Nasdaq-100.",
+      "impacto": "Marks y Kostolany: en dos días el péndulo ha pasado del miedo al alivio sin que el negocio cambie; así se mueven las masas. Murphy, como contexto: la zona de 123 $ queda como soporte y 141-150 $ como resistencia. Para tu plan, nada cambia: la toma de beneficio de Nvidia está mucho más arriba.",
+      "url": "https://financefeeds.com/nvidia-nvda-stock-141-saturday-week-ahead-after-19-percent-rebound-from-low-bull-150-bear-123/"
+    },
+    {
+      "fecha": "2026-12-19",
+      "tema": "Ormuz",
+      "titulo": "El Brent supera los 90 $ y cierra su mejor semana en dos meses (+5,5 %)",
+      "resumen": "Tras los ataques de Irán a al menos ocho petroleros en un día, ahora también en los puntos de trasvase que los países del Golfo usan para esquivar Ormuz, el Brent cerró el viernes en 90,02 $. La AIE informa de que la oferta mundial de petróleo cayó 2,3 millones de barriles diarios en noviembre, borrando casi toda la recuperación de octubre.",
+      "impacto": "El petróleo caro alimenta la inflación y eso empuja a los bancos centrales a subir tipos, el gran freno para el fondo y para las acciones de crecimiento. El miércoles sale la inflación PCE de EE. UU. (se espera la subyacente en el 3,3 %), clave para la Fed del 27 de enero.",
+      "url": "https://www.thenationalnews.com/business/energy/2026/12/19/oil-prices-post-5-per-cent-weekly-gain-as-iran-escalates-hormuz-attacks/"
+    },
+    {
+      "fecha": "2026-12-19",
+      "tema": "Netflix",
+      "titulo": "El Mundial como apuesta: por qué algunos ven valor en el gasto de Netflix",
+      "resumen": "Netflix pagará entre 3.700 y 4.000 M$ por los derechos en EE. UU. de los Mundiales de 2030 y 2034, superando a Amazon y Fox. Los defensores de la compra creen que atraerá suscriptores y publicidad en un mercado de streaming deportivo que podría pasar de 38.000 M$ (2025) a más de 100.000 M$ en 2033. Además, ha fichado a Peter Rice como director de contenidos. La acción cotiza a unas 16,6 veces beneficios, cerca de su mínimo en diez años.",
+      "impacto": "Es la otra cara del miedo de la semana pasada: el mismo gasto que asusta al mercado puede reforzar la historia a largo plazo. Koller: solo crea valor si el retorno sobre lo invertido supera su coste; lo sabremos por los márgenes. Todo apunta al 21 de enero.",
+      "url": "https://www.fool.com/investing/2026/12/19/netflix-just-made-a-usd4-billion-bet-here-s-why-it-could-pay-off-big-time/"
+    },
+    {
+      "fecha": "2026-12-21",
+      "tema": "Fed",
+      "titulo": "Semana corta de Navidad con la inflación PCE como gran cita",
+      "resumen": "Wall Street abre tres sesiones y media: el miércoles 23 se publican la inflación PCE de noviembre y el PIB final del tercer trimestre (se espera un 4,3 % anualizado); el jueves cierra a las 19:00 hora de España y el viernes no abre. Empieza el periodo del llamado rally de Santa Claus, en el que el S&P 500 ha subido de media un 1,2 % desde 1950, aunque no está garantizado.",
+      "impacto": "Una inflación por encima de lo esperado reforzaría la idea de más subidas de la Fed en enero y podría frenar el rebote. Con poco volumen en Navidad los movimientos pueden exagerarse: no saques conclusiones de un día.",
+      "url": "https://coincentral.com/the-week-ahead-us-inflation-anthropics-nasdaq-100-debut-and-santa-claus-rally-in-focus/"
+    }
+  ],
+  "oportunidades": [],
+  "antiguas": [
     {
       "fecha": "2026-12-17",
       "tema": "Nvidia",
@@ -40,10 +83,7 @@
       "resumen": "El Ministerio de Comercio chino dijo que ambos países trabajarán para ampliar la tregua, después de que Trump asegurara que la prorrogará. Si cayera, los nuevos aranceles a productos chinos podrían pasar del 20 % al 40 % y volverían las restricciones a minerales críticos. La competencia en chips de IA sigue fuera del acuerdo y crece la presión en Washington para limitar el acceso de China a la tecnología de EE. UU.",
       "impacto": "Para Nvidia, China es un riesgo político más que comercial ahora mismo. Una prórroga quitaría un susto a todo el mercado antes de enero; una ruptura sería el tipo de miedo que mueve a los inversores temblorosos (Kostolany).",
       "url": "https://www.washingtontimes.com/news/2026/dec/11/fragile-us-china-trade-truce-looms-g20/"
-    }
-  ],
-  "oportunidades": [],
-  "antiguas": [
+    },
     {
       "fecha": "2026-12-17",
       "tema": "Nvidia",

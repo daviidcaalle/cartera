@@ -1,8 +1,8 @@
 {
-  "t": "2026-12-17T22:10:00Z",
-  "semana": "2026-W51",
-  "titulo": "El señor Mercado: el precio es una oferta, no una sentencia",
-  "libro": "Benjamin Graham, El inversor inteligente (cap. 8)",
-  "texto": "Graham imagina que tienes un socio, el señor Mercado, que cada día te ofrece comprar tu parte o venderte más a un precio distinto. Unos días está eufórico y pide un disparate; otros, deprimido, y casi regala. No tienes por qué hacerle caso: solo te sirve cuando su precio te conviene. Esta semana lo has visto en directo: Nvidia pasó de mínimos desde mayo de 2025 a subir cerca de un 12 % en un día por una noticia que ni siquiera es un acuerdo firmado, y Netflix cotiza cerca de mínimos de un año por el miedo al gasto en el Mundial. El negocio de ninguna de las dos cambió tanto en una semana; cambió el humor de la masa. Ahí está nuestra base: la bolsa se mueve por expectativas, y la ventaja del inversor es tener su propia idea del valor (Lynch: ¿ha cambiado la historia?) y un plan por escrito, como tus tramos y tus límites de peso, para no comprar por euforia ni vender por pánico.",
-  "idea_clave": "Usa los cambios de humor del mercado a tu favor, no dejes que decidan por ti."
+  "t": "2026-12-21T07:40:00Z",
+  "semana": "2026-W52",
+  "titulo": "Acertar no basta: cuánto apuestas decide si sobrevives",
+  "libro": "Ralph Vince, The Mathematics of Money Management (cap. 1)",
+  "texto": "Vince parte de un juego con ventaja: una moneda en la que si sale cara ganas 2 y si sale cruz pierdes 1. Parece imposible perder, pero depende de qué parte de tu dinero apuestes cada vez. Con un 25 % creces lo más rápido posible; si apuestas más de la mitad en cada tirada, a la larga te arruinas aunque el juego te favorezca. La razón es la asimetría de las pérdidas: si pierdes un 50 %, necesitas ganar un 100 % para volver a donde estabas. En bolsa pasa lo mismo: puedes tener razón con una empresa y aun así sufrir si pesa demasiado en tu cartera cuando llega una caída del 40 %, como la que ha vivido Nvidia desde octubre. Por eso tu plan tiene un peso máximo para la apuesta por la IA y manda las nuevas aportaciones al fondo: no porque Nvidia sea mala, sino para que un error o un mal año no te saque del juego.",
+  "idea_clave": "Primero sobrevivir, después ganar: el tamaño de cada posición importa tanto como acertar."
 }
