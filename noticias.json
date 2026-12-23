@@ -1,6 +1,41 @@
 {
-  "t": "2026-12-21T07:40:00Z",
+  "t": "2026-12-23T07:40:00Z",
   "items": [
+    {
+      "fecha": "2026-12-22",
+      "tema": "Nvidia",
+      "titulo": "S&P rebaja la nota de crédito de Nvidia por dudas de gobierno corporativo",
+      "resumen": "S&P Global Ratings bajó la calificación a largo plazo de Nvidia de AA a AA- con perspectiva negativa. Dice que el negocio sigue siendo sólido, pero señala como riesgos las posibles infracciones de los controles a la exportación, las investigaciones abiertas y el control interno. La acción cayó en torno a un 4-5 % y arrastró a AMD, Intel, Micron y Broadcom.",
+      "impacto": "Lynch: no cambia la demanda, pero sí una parte de la historia, la confianza en la dirección. Una AA- sigue siendo una nota muy alta y la deuda no es el problema de Nvidia; el aviso es sobre gobierno corporativo. Graham y Dodd: separa el valor del negocio del ruido, pero apunta este riesgo en tu tesis y vigila si aparecen sanciones.",
+      "url": "https://finance.yahoo.com/markets/article/nvidia-stock-extends-losses-as-sp-cuts-chip-giants-credit-rating-175130150.html"
+    },
+    {
+      "fecha": "2026-12-21",
+      "tema": "Nvidia",
+      "titulo": "El Congreso aprueba por unanimidad la ley que endurece la venta de chips de IA a China",
+      "resumen": "Tras el Senado, la Cámara de Representantes aprobó también por unanimidad el paquete de control de exportaciones: chips con verificación de ubicación, más restricciones a la venta de chips avanzados a China y coordinación con aliados. Pasa a la mesa de Trump para su firma.",
+      "impacto": "China ya pesaba poco en los ingresos de Nvidia por las restricciones previas, así que el golpe directo es limitado; el riesgo es que la presión política siga. Kostolany: estos sustos sacan del mercado a los inversores temblorosos; tu plan está pensado para no ser uno de ellos.",
+      "url": "https://abcnews.com/Politics/house-vote-senate-passed-chip-export-control-package/story?id=139093252"
+    },
+    {
+      "fecha": "2026-12-22",
+      "tema": "Ormuz",
+      "titulo": "El Brent sube un 3,6 % hasta 93,90 $: los ataques ya llegan fuera de Ormuz",
+      "resumen": "Irán reivindicó el incendio de otros cuatro petroleros. Los ataques alcanzan ya zonas de trasvase entre barcos frente a Omán y Emiratos, fuera del estrecho, y el mar Rojo. El Brent cerró el martes en 93,90 $ y el WTI en 84,34 $. Trump escribió que Irán está «perdiendo» y desesperado por un acuerdo.",
+      "impacto": "Es el riesgo de fondo número uno: si el petróleo pasa de 100 $, la inflación obligaría a la Fed y al BCE a seguir subiendo tipos. Marks: el mercado oscila entre el miedo a la escalada y la esperanza de un acuerdo; no intentes adivinar, mantén tus tramos.",
+      "url": "https://www.rigzone.com/news/wire/oil_surges_as_tanker_attacks_intensify-22-dec-2026-185379-article/"
+    },
+    {
+      "fecha": "2026-12-22",
+      "tema": "Fed",
+      "titulo": "La confianza del consumidor de EE. UU. se hunde y hoy llega la inflación PCE",
+      "resumen": "El índice de confianza del consumidor del Conference Board cayó 10,2 puntos en diciembre, hasta 92,2, por el empleo, los precios y las bolsas. El Nasdaq bajó en torno a un 1,1 % y cortó varios días de subidas. Hoy miércoles se publican la inflación PCE de noviembre (se espera la subyacente en el 3,3 %) y el PIB final del tercer trimestre.",
+      "impacto": "Consumidores pesimistas y precios altos: mezcla incómoda para la Fed del 27 de enero. Si la PCE sale por encima de lo esperado, crecerá la apuesta por más subidas de tipos y podría frenar el rebote navideño. Para el fondo MSCI World, una inflación alta es el principal viento en contra.",
+      "url": "https://econcurrents.substack.com/p/22-december-2026-market-close-and"
+    }
+  ],
+  "oportunidades": [],
+  "antiguas": [
     {
       "fecha": "2026-12-20",
       "tema": "Nvidia",
@@ -40,10 +75,7 @@
       "resumen": "Wall Street abre tres sesiones y media: el miércoles 23 se publican la inflación PCE de noviembre y el PIB final del tercer trimestre (se espera un 4,3 % anualizado); el jueves cierra a las 19:00 hora de España y el viernes no abre. Empieza el periodo del llamado rally de Santa Claus, en el que el S&P 500 ha subido de media un 1,2 % desde 1950, aunque no está garantizado.",
       "impacto": "Una inflación por encima de lo esperado reforzaría la idea de más subidas de la Fed en enero y podría frenar el rebote. Con poco volumen en Navidad los movimientos pueden exagerarse: no saques conclusiones de un día.",
       "url": "https://coincentral.com/the-week-ahead-us-inflation-anthropics-nasdaq-100-debut-and-santa-claus-rally-in-focus/"
-    }
-  ],
-  "oportunidades": [],
-  "antiguas": [
+    },
     {
       "fecha": "2026-12-17",
       "tema": "Nvidia",
