@@ -1,6 +1,41 @@
 {
-  "t": "2026-12-23T07:40:00Z",
+  "t": "2026-12-25T07:40:00Z",
   "items": [
+    {
+      "fecha": "2026-12-24",
+      "tema": "Nvidia",
+      "titulo": "Trump firmará la ley de chips: los Blackwell no podrán venderse a China",
+      "resumen": "Tras dudar el martes, Trump confirmó que firmará la ley de control de exportaciones aprobada por unanimidad. Crea dos niveles: los chips «restringidos», como los Blackwell de Nvidia, no podrán tener licencia para empresas chinas; los «cubiertos», como el H200, más antiguo, sí podrán venderse con licencia avisando al Congreso con 15 días. Trump admitió que la ley podría hacer caer mucho estas acciones. Aun así, Nvidia subió en torno a un 1,5 % el jueves.",
+      "impacto": "La incertidumbre se convierte en regla conocida, y los mercados soportan mejor una mala noticia clara que la duda (Kostolany). La historia de Nvidia sigue apoyada en EE. UU. y sus aliados, no en China. Vigila la respuesta de Pekín antes del fin de la tregua del 10 de enero.",
+      "url": "https://abcnews.com/Politics/trump-hell-sign-chip-export-control-bill-congress/story?id=139175009"
+    },
+    {
+      "fecha": "2026-12-23",
+      "tema": "Fed",
+      "titulo": "La inflación subyacente PCE sube al 3,4 %, la más alta en tres años",
+      "resumen": "La inflación PCE general bajó una décima, al 3,8 %, pero la subyacente, que excluye energía y alimentos y es la que más mira la Fed, subió al 3,4 % desde el 3,3 %. El PIB del tercer trimestre se confirmó en un fuerte 4,3 % anualizado. Los futuros dan en torno a un 85 % de probabilidad a otra subida de tipos en la reunión del 26-27 de enero.",
+      "impacto": "Economía fuerte con inflación pegajosa: la Fed tiene argumentos para seguir subiendo. Koller: tipos más altos reducen lo que vale hoy el beneficio futuro, y eso pesa más en empresas de crecimiento como Netflix y Nvidia. Ya está bastante descontado; la sorpresa sería que no suba.",
+      "url": "https://hubbardobrieneconomics.com/2026/12/23/bea-confirms-strong-gdp-growth-as-headline-inflation-falls-and-core-inflation-rises/"
+    },
+    {
+      "fecha": "2026-12-24",
+      "tema": "Ormuz",
+      "titulo": "El petróleo baja a unos 90 $ tras decir Trump que no atacará Irán de inmediato",
+      "resumen": "El Brent cayó un 3,5 % el miércoles hasta 90,65 $ y seguía cerca de 90 $ el jueves. Trump dijo que no hay un plan inmediato de acción contra Irán y que por Ormuz pasa más petróleo que antes de la guerra, aunque advirtió de que podría decidir en enero si Teherán no se rinde.",
+      "impacto": "Marks: el péndulo del petróleo oscila con cada declaración. Que baje es un alivio para la inflación, pero enero queda marcado como mes de riesgo geopolítico, junto con la Fed y la tregua con China. No es momento de cambiar el plan por titulares.",
+      "url": "https://easternherald.com/market/oil-prices-today-brent-90-trump-rules-out-iran-strike/"
+    },
+    {
+      "fecha": "2026-12-23",
+      "tema": "Netflix",
+      "titulo": "Netflix sube un 2,5 % y sigue el debate sobre dónde acabará 2027",
+      "resumen": "Netflix subió en torno a un 2,5 % el miércoles, en una semana sin noticias propias. Los análisis de fin de año coinciden: la acción ha perdido cerca de un tercio de su valor en 2026 y cotiza barata respecto a su historia, pero el mercado no volverá a pagar más hasta ver la guía de enero.",
+      "impacto": "Sin novedades en la historia: todo sigue pendiente del 21 de enero (crecimiento cercano al 10 % y margen del 32 % o más). Graham: estos rebotes sin noticias son el señor Mercado cambiando de humor; no muevas nada por ellos.",
+      "url": "https://www.fool.com/investing/2026/12/23/netflix-stock-has-lost-about-a-third-of-its-value-in-2026-here-s-where-i-think-it-finishes-2027/"
+    }
+  ],
+  "oportunidades": [],
+  "antiguas": [
     {
       "fecha": "2026-12-22",
       "tema": "Nvidia",
@@ -32,10 +67,7 @@
       "resumen": "El índice de confianza del consumidor del Conference Board cayó 10,2 puntos en diciembre, hasta 92,2, por el empleo, los precios y las bolsas. El Nasdaq bajó en torno a un 1,1 % y cortó varios días de subidas. Hoy miércoles se publican la inflación PCE de noviembre (se espera la subyacente en el 3,3 %) y el PIB final del tercer trimestre.",
       "impacto": "Consumidores pesimistas y precios altos: mezcla incómoda para la Fed del 27 de enero. Si la PCE sale por encima de lo esperado, crecerá la apuesta por más subidas de tipos y podría frenar el rebote navideño. Para el fondo MSCI World, una inflación alta es el principal viento en contra.",
       "url": "https://econcurrents.substack.com/p/22-december-2026-market-close-and"
-    }
-  ],
-  "oportunidades": [],
-  "antiguas": [
+    },
     {
       "fecha": "2026-12-20",
       "tema": "Nvidia",
