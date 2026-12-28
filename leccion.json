@@ -1,8 +1,8 @@
 {
-  "t": "2026-12-21T07:40:00Z",
-  "semana": "2026-W52",
-  "titulo": "Acertar no basta: cuánto apuestas decide si sobrevives",
-  "libro": "Ralph Vince, The Mathematics of Money Management (cap. 1)",
-  "texto": "Vince parte de un juego con ventaja: una moneda en la que si sale cara ganas 2 y si sale cruz pierdes 1. Parece imposible perder, pero depende de qué parte de tu dinero apuestes cada vez. Con un 25 % creces lo más rápido posible; si apuestas más de la mitad en cada tirada, a la larga te arruinas aunque el juego te favorezca. La razón es la asimetría de las pérdidas: si pierdes un 50 %, necesitas ganar un 100 % para volver a donde estabas. En bolsa pasa lo mismo: puedes tener razón con una empresa y aun así sufrir si pesa demasiado en tu cartera cuando llega una caída del 40 %, como la que ha vivido Nvidia desde octubre. Por eso tu plan tiene un peso máximo para la apuesta por la IA y manda las nuevas aportaciones al fondo: no porque Nvidia sea mala, sino para que un error o un mal año no te saque del juego.",
-  "idea_clave": "Primero sobrevivir, después ganar: el tamaño de cada posición importa tanto como acertar."
+  "t": "2026-12-28T07:45:00Z",
+  "semana": "2026-W53",
+  "titulo": "El péndulo: el mercado casi nunca está en el punto medio",
+  "libro": "Howard Marks, Cómo dominar el ciclo de las inversiones (cap. 8, el péndulo de la psicología del inversor)",
+  "texto": "Marks compara el ánimo de los inversores con un péndulo que va de la euforia al pánico, de la codicia al miedo, de «nada puede salir mal» a «nada puede salir bien». Pasa muy poco tiempo en el centro, que es donde estaría el precio justo. Tu cartera lo ilustra: en junio de 2025 se pagaban unas 50 veces beneficios por Netflix y hoy unas 17; Nvidia marcó máximos en octubre, cayó un 43 % a mediados de diciembre y rebotó un 15 % en dos días. Las empresas no cambiaron tanto: cambió el humor. Marks no pide adivinar cuándo girará el péndulo, sino saber en qué extremo estamos. Cuando todos tienen miedo, los precios ofrecen más margen de seguridad y el riesgo real es menor de lo que parece; cuando todos están eufóricos, ocurre lo contrario. Por eso compras por tramos y con un plan: así no dependes de acertar el momento exacto.",
+  "idea_clave": "No predigas el péndulo: identifica en qué extremo está y actúa al revés que la masa, con calma."
 }
