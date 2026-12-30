@@ -1,6 +1,57 @@
 {
-  "t": "2026-12-28T07:45:00Z",
+  "t": "2026-12-30T07:45:00Z",
   "items": [
+    {
+      "fecha": "2026-12-27",
+      "tema": "Nvidia",
+      "titulo": "Trump dejará que la ley de chips sea ley sin su firma; China endurece las tierras raras",
+      "resumen": "Trump anunció que no firmará la ley de control de exportaciones, a la que llamó «equivocada», pero que dejará que entre en vigor (en EE. UU., una ley pasa a ser válida si el presidente no la veta en 10 días). Según Reuters, China ya endureció el 23 de diciembre sus cuotas y sanciones sobre tierras raras y estudia más límites si la ley entra en vigor. Las mineras de tierras raras de EE. UU. subieron entre un 4 % y un 17 %.",
+      "impacto": "Fin de la incertidumbre: la ley será una realidad y los Blackwell quedan fuera de China. Lo que queda abierto es la respuesta china, que afectaría a toda la industria, no solo a Nvidia. Lynch: la historia de Nvidia ya no contaba con China; vigila los pedidos de EE. UU. y aliados.",
+      "url": "https://247wallst.com/investing/2026/12/28/mp-materials-climbs-5-and-usa-rare-earth-jumps-10-after-trump-says-hell-let-the-china-chip-export-bill-become-law-without-his-signature/"
+    },
+    {
+      "fecha": "2026-12-29",
+      "tema": "Fed",
+      "titulo": "El bono a 10 años de EE. UU. supera el 5 %: camino de su primer cierre de año por encima desde 2001",
+      "resumen": "La rentabilidad del bono a 10 años subió hasta en torno al 5,05-5,10 %, desde el 4,18 % de finales de 2025, y lleva cerrando por encima del 5 % desde el 21 de diciembre. Influyen la inflación subyacente del 3,4 %, la Fed subiendo tipos (83 % de probabilidad de otra subida en enero) y subastas de deuda con poca demanda. El Nasdaq bajó un 0,6 % el martes y Nvidia un 1,2 %. Hoy salen las actas de la Fed (20:00 hora de España).",
+      "impacto": "Es el dato más importante de la semana para tu cartera. Koller: si el dinero sin riesgo rinde un 5 %, el beneficio futuro de las empresas de crecimiento vale menos hoy, y eso presiona a Nvidia, Netflix y al fondo. Marks: es un viento en contra de ciclo, no un problema de las empresas. Tus tramos ya cuentan con ello.",
+      "url": "https://stockanalysis.com/news/10-year-treasury-yield-highest-year-end/"
+    },
+    {
+      "fecha": "2026-12-28",
+      "tema": "Geopolítica",
+      "titulo": "EE. UU. ataca instalaciones militares en La Habana y Cuba rompe relaciones",
+      "resumen": "Trump anunció un ataque «de precisión» contra una instalación militar y un astillero naval en La Habana para «eliminar» el programa de drones y misiles cubano. Cuba rompió relaciones diplomáticas y pidió reuniones de urgencia en la ONU. Funcionarios de EE. UU. dicen que fue limitado y que no hay más ataques previstos. Las bolsas apenas se movieron, salvo cruceros y aerolíneas.",
+      "impacto": "El mercado lo trata como un golpe contenido: Cuba pesa poco en el comercio y la energía mundial. Pero suma tensión geopolítica a Ormuz justo cuando los tipos están altos. Kostolany: los inversores tenaces no venden por titulares que no cambian los beneficios.",
+      "url": "https://www.aljazeera.com/news/2026/12/28/trump-says-us-launched-strike-against-cuba"
+    },
+    {
+      "fecha": "2026-12-27",
+      "tema": "Netflix",
+      "titulo": "Michael Burry teme que Netflix haga una gran compra «tonta» porque su crecimiento fácil se acabó",
+      "resumen": "El inversor Michael Burry escribió que la penetración de Netflix está llegando a su límite y que el crecimiento depende ya de subir precios y de la publicidad. Teme que eso la empuje a una compra cara, como NBCUniversal, aunque el artículo señala que es poco probable antes de 2029 por motivos fiscales. Dice que solo compraría mucho más barata. Netflix bajó en torno a un 2,4 % el martes, aunque venía de subir con fuerza en los días anteriores.",
+      "impacto": "Lynch: esta es justo la pregunta clave de la historia, si Netflix sigue creciendo o madura. La respuesta no la da Burry sino la guía del 21 de enero: crecimiento cercano al 10 % y margen del 32 % o más. Apunta también el riesgo de una gran compra en tu tesis.",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/michael-burry-warns-netflix-could-132537595.html"
+    },
+    {
+      "fecha": "2026-12-29",
+      "tema": "Euro/dólar",
+      "titulo": "El euro cae a unos 1,067 $, cerca de mínimos desde marzo de 2025",
+      "resumen": "El dólar se mantiene cerca de su máximo en 21 meses por los datos fuertes de EE. UU. (inflación subyacente del 3,4 % y PIB del 4,3 %) y porque el mercado espera dos subidas de la Fed en 2027 frente a una como mucho del BCE. La eurozona se enfría: crecimiento del 0,4 % trimestral en el tercer trimestre.",
+      "impacto": "Para ti, un dólar fuerte hace que tus acciones de EE. UU. valgan algo más en euros, lo que amortigua las caídas en bolsa. Si giran los tipos, se daría la vuelta. Revisa la alarma de divisa del ±5 % de tu simulador.",
+      "url": "https://finscans.com/news/2026/12/29/eurusd-trades-near-10670-as-us-dollar-holds-gains-near-10645"
+    },
+    {
+      "fecha": "2026-12-29",
+      "tema": "Ormuz",
+      "titulo": "43 ataques a buques en diciembre, récord del año; el Brent se mantiene en torno a 90 $",
+      "resumen": "Según los datos de la agencia marítima británica UKMTO, los ataques a barcos en el Golfo y Ormuz llegaron a 43 en diciembre, la cifra mensual más alta de 2026. El Brent cotiza en torno a 90 $, sostenido por los ataques con drones, y el mercado ignoró el ataque a Cuba.",
+      "impacto": "El petróleo se ha estabilizado en una zona alta: no sube con cada ataque, pero tampoco baja. Eso mantiene la inflación y los tipos altos, que son ahora el mayor freno para la bolsa.",
+      "url": "https://oilprice.com/Energy/Crude-Oil/Hormuz-Tensions-Keep-Brent-Above-90-Into-Year-End.html"
+    }
+  ],
+  "oportunidades": [],
+  "antiguas": [
     {
       "fecha": "2026-12-23",
       "tema": "Aranceles",
@@ -48,10 +99,7 @@
       "resumen": "El miércoles 30 a las 20:00 hora de España se publican las actas de la reunión de la Fed del 8-9 de diciembre, en la que subió tipos al 4,00-4,25 %. El jueves 31 es la última sesión de 2026 y el viernes la bolsa de EE. UU. cierra. La semana pasada el S&P 500 subió un 1,8 %.",
       "impacto": "Las actas dirán cuántos miembros de la Fed quieren seguir subiendo en 2027. Con la inflación subyacente en el 3,4 %, el mercado ya espera otra subida en enero. Fin de año con poco volumen: no saques conclusiones de los movimientos.",
       "url": "https://www.fxempire.com/forecasts/article/the-week-ahead-fed-minutes-test-stock-market-recovery-in-holiday-shortened-week-1655502"
-    }
-  ],
-  "oportunidades": [],
-  "antiguas": [
+    },
     {
       "fecha": "2026-12-24",
       "tema": "Nvidia",
