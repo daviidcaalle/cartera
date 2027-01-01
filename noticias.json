@@ -1,6 +1,49 @@
 {
-  "t": "2026-12-30T07:45:00Z",
+  "t": "2027-01-01T07:45:00Z",
   "items": [
+    {
+      "fecha": "2026-12-30",
+      "tema": "Fed",
+      "titulo": "Las actas de la Fed apuntan a más subidas en 2027, y algunos miembros abren la puerta a subidas mayores",
+      "resumen": "Casi todos los miembros de la Fed vieron probables más subidas de tipos; sus previsiones se reparten entre dos y tres más en 2027. Un par de ellos están dispuestos a subir más de 0,25 puntos si la inflación no baja. Atribuyen la inflación sobre todo a la fortaleza de la economía y a la inversión en IA, más que al petróleo. El S&P 500 cayó casi un 1 % tras publicarse y el mercado espera subidas en enero y en marzo o abril.",
+      "impacto": "Confirma lo que ya vimos con el bono por encima del 5 %: 2027 empieza con tipos subiendo. Koller: tipos altos = valoraciones más bajas para las empresas de crecimiento. Marks: estamos en la fase del ciclo en que el dinero se encarece. La reunión del 26-27 de enero es la próxima cita clave.",
+      "url": "https://finance.yahoo.com/economy/policy/articles/fed-minutes-detail-debate-over-110136021.html"
+    },
+    {
+      "fecha": "2026-12-31",
+      "tema": "Nvidia",
+      "titulo": "Nvidia cierra 2026 con una caída de en torno al 28 %, pese a duplicar ingresos",
+      "resumen": "Nvidia terminó el año con una caída cercana al 28 %, su peor año desde 2022, y más de un 41 % solo en el cuarto trimestre. Las causas: el escándalo de gobierno corporativo de Jensen Huang, la presión de Washington sobre las exportaciones a China, las dudas sobre el retorno del gasto en IA con tipos altos y la competencia de los chips propios de clientes como Google. Mientras, su último trimestre duplicó ingresos (115.800 M$) y elevó su previsión de crecimiento para el ejercicio fiscal 2028 a en torno al 75 %.",
+      "impacto": "Graham y Dodd en estado puro: el precio cae mientras el negocio crece. Eso amplía el margen de seguridad, pero los riesgos (gobierno corporativo, política, competencia) son reales. Lynch: la historia de la demanda sigue en pie; vigila si los clientes grandes de verdad reducen pedidos. Y Vince: por eso su peso en tu cartera está limitado.",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-closes-2026-down-28-213814032.html"
+    },
+    {
+      "fecha": "2026-12-31",
+      "tema": "Netflix",
+      "titulo": "Netflix acaba 2026 con una caída de en torno al 33 %",
+      "resumen": "Netflix cerró el año perdiendo alrededor de un tercio de su valor, por el frenazo del crecimiento de suscriptores, el gasto en deporte (los Mundiales de 2030 y 2034) y el miedo a una gran compra. Los resultados del 21 de enero serán su primera gran prueba de 2027.",
+      "impacto": "Su valoración ya refleja mucho pesimismo (unas 16-17 veces beneficios). Kostolany: cuando la opinión general es tan negativa, basta con que la realidad sea «menos mala» para que la acción reaccione. Tu criterio: guía de crecimiento cercana al 10 % y margen del 32 % o más.",
+      "url": "https://newslantern.com/news/31891/2026-12-31/netflix-ends-2026-with-its-stock-down-33-5"
+    },
+    {
+      "fecha": "2026-12-31",
+      "tema": "Ormuz",
+      "titulo": "El petróleo se dispara un 6 % el último día del año por un posible ataque de EE. UU. a Irán",
+      "resumen": "El crudo subió en torno a un 6 % el 31 de diciembre ante informaciones de que Trump estudia nuevas acciones militares contra Irán, aún sin decisión. Arabia Saudí interceptó un misil hutí. El Brent cierra 2026 con una subida cercana al 47 %, la mayor en cinco años. Las aerolíneas cayeron con fuerza.",
+      "impacto": "Enero llega con el petróleo como gran riesgo: un ataque a Irán podría llevar el Brent por encima de 100 $ y la inflación con él, justo cuando la Fed ya está subiendo. Marks: no intentes adivinarlo; tus tramos por fechas te protegen de tener que acertar.",
+      "url": "https://energynow.com/2026/12/oil-prices-surge-more-than-6-as-potential-u-s-strikes-on-iran-fuel-supply-fears-on-final-trading-day-of-2026/"
+    },
+    {
+      "fecha": "2026-12-31",
+      "tema": "Fondo",
+      "titulo": "El S&P 500 cierra 2026 con un +6,1 %, su año más flojo desde 2022",
+      "resumen": "El S&P 500 ganó un 6,1 % en 2026, el Nasdaq un 5,4 % y el Dow un 3 %, tras encadenar cuatro días de caídas al final del año. El último día cayeron casi un 1 % por el petróleo y por un nuevo arancel del 15 % al cobre refinado desde el 1 de enero. El oro subió hasta unos 3.586 $.",
+      "impacto": "Un año positivo pero modesto, con mucha dispersión: la IA pasó de tirar del mercado a lastrarlo. Para tu fondo MSCI World, que un mercado amplio siga subiendo con Nvidia cayendo es la prueba de por qué diversificar. 2027 empieza con tipos altos, petróleo caro y tensiones geopolíticas: paciencia y plan.",
+      "url": "https://stockanalysis.com/news/sp-500-ends-2026-weakest-year-since-2022/"
+    }
+  ],
+  "oportunidades": [],
+  "antiguas": [
     {
       "fecha": "2026-12-27",
       "tema": "Nvidia",
@@ -48,10 +91,7 @@
       "resumen": "Según los datos de la agencia marítima británica UKMTO, los ataques a barcos en el Golfo y Ormuz llegaron a 43 en diciembre, la cifra mensual más alta de 2026. El Brent cotiza en torno a 90 $, sostenido por los ataques con drones, y el mercado ignoró el ataque a Cuba.",
       "impacto": "El petróleo se ha estabilizado en una zona alta: no sube con cada ataque, pero tampoco baja. Eso mantiene la inflación y los tipos altos, que son ahora el mayor freno para la bolsa.",
       "url": "https://oilprice.com/Energy/Crude-Oil/Hormuz-Tensions-Keep-Brent-Above-90-Into-Year-End.html"
-    }
-  ],
-  "oportunidades": [],
-  "antiguas": [
+    },
     {
       "fecha": "2026-12-23",
       "tema": "Aranceles",
